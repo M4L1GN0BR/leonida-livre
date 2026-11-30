@@ -1,0 +1,634 @@
+{
+  "easter-egg-027": {
+    "name": "BIRD CULT RITUAL",
+    "area": "Watson Bay",
+    "image": "/images/gta-6/maps/submissions/gta-6-bird-themed-obsession-ritual-random-event-b8a50695-320.webp"
+  },
+  "easter-egg-028": {
+    "name": "BIRD CULT CLUE",
+    "area": "Watson Bay",
+    "image": "/images/gta-6/maps/submissions/gta-6-another-clue-of-birds-obsession-in-this-area-easter-eg-e85f07d7-320.webp"
+  },
+  "easter-egg-104": {
+    "name": "UNDERWATER BASE",
+    "area": "Watson Bay",
+    "image": "/images/gta-6/maps/submissions/gta-6-underwater-base-easter-egg-b981c0b7-320.webp"
+  },
+  "easter-egg-069": {
+    "name": "BIRTHDAY PIZZA PARTY",
+    "area": "Watson Bay",
+    "image": "/images/gta-6/maps/submissions/gta-6-birthday-pizza-party-easter-egg-8037d7cd-320.webp"
+  },
+  "easter-egg-079": {
+    "name": "LEVIATHAN GRAFFITI",
+    "area": "Watson Bay",
+    "image": "/images/gta-6/maps/submissions/gta-6-leviathan-graffiti-easter-egg-c4efc839-320.webp"
+  },
+  "easter-egg-017": {
+    "name": "ABANDONED SEMI-SUBMERSIBLE",
+    "area": "Watson Bay",
+    "image": "/images/gta-6/maps/submissions/gta-6-abandoned-semi-submersible-easter-egg-8396f99d-320.webp"
+  },
+  "waink-curiosity-038": {
+    "name": "QR CODE",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-qr-code-waink-curiosity-64fa7f4d-320.webp"
+  },
+  "hidden-package-093": {
+    "name": "EASTER EGG: SEX DUNGEON",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-easter-egg-sex-dungeon-easter-egg-02bcfc27-320.webp"
+  },
+  "hidden-package-072": {
+    "name": "EASTER EGG: EVIDENCE OF A MURDER",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-easter-egg-evidence-of-a-murder-hidden-package-c651eaa1-320.webp"
+  },
+  "easter-egg-020": {
+    "name": "GARY'S NOT THE ONLY ONE",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-garys-not-the-only-one-easter-egg-d2287702-320.webp"
+  },
+  "easter-egg-030": {
+    "name": "MICHAEL DE SANTA'S BOAT",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-micheal-de-santas-boat-easter-egg-2901d791-320.webp"
+  },
+  "waink-curiosity-039": {
+    "name": "DOLORES THE SNAKE",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-dolores-treasure-62b4d5a4-320.webp"
+  },
+  "easter-egg-083": {
+    "name": "VICE CITY PORTAL: STEP 3",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-portal-to-2001-step-3-easter-egg-b81b6672-320.webp"
+  },
+  "easter-egg-018": {
+    "name": "FLAMINGO GARAGE LOUNGE",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-flamingo-garage-lounge-easter-egg-8dedb45a-320.webp"
+  },
+  "easter-egg-047": {
+    "name": "SKUNK APE FLYER",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-skunk-ape-flyer-easter-egg-56fdc58d-320.webp"
+  },
+  "easter-egg-025": {
+    "name": "BRIAN AND LORI'S HOUSE",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-brian-and-loris-house-landmark-b04584fb-320.webp"
+  },
+  "easter-egg-029": {
+    "name": "TEENS' PARTY AFTERMATH",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-disobidient-teenss-post-party-easter-egg-22cb8dc3-320.webp"
+  },
+  "waink-curiosity-070": {
+    "name": "CARTOON LABRADOR",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-cartoon-labrador-random-event-4aae81b2-320.webp"
+  },
+  "easter-egg-081": {
+    "name": "VICE CITY PORTAL: STEP 1",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-portal-to-2001-step-1-easter-egg-d4deec86-320.webp"
+  },
+  "easter-egg-050": {
+    "name": "INVINCIBLE STALKER",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-easter-egg-easter-egg-9d3d11d4-320.webp"
+  },
+  "easter-egg-054": {
+    "name": "TOWER LEVER AND BUTTON",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-lever-button-to-press-random-event-ff2e8fb4-320.webp"
+  },
+  "easter-egg-078": {
+    "name": "MURDER HOUSE",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-murder-house-easter-egg-bdf38e02-320.webp"
+  },
+  "easter-egg-016": {
+    "name": "DEXTER'S GARAGE",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-dexters-garage-easter-egg-ea2e3b32-320.webp"
+  },
+  "easter-egg-072": {
+    "name": "COOL DOG",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-cool-dog-easter-egg-2a66ee1d-320.webp"
+  },
+  "easter-egg-001": {
+    "name": "EASTER EGG: \"HE MUST BE FOUND\"",
+    "area": "Hamlet",
+    "image": "/images/gta-6/maps/submissions/gta-6-easter-egg-he-must-be-found-easter-egg-cf7ae12b-320.webp"
+  },
+  "easter-egg-004": {
+    "name": "EASTER EGG: SKUNK APE ATTACK VIDEO",
+    "area": "Hamlet",
+    "image": "/images/gta-6/maps/submissions/gta-6-easter-egg-skunk-ape-attack-video-easter-egg-a895172f-320.webp"
+  },
+  "easter-egg-036": {
+    "name": "CRAB LAB PUZZLE",
+    "area": "Watson Bay"
+  },
+  "hidden-package-128": {
+    "name": "MUTATED GIANT CRAB (RESEARCH LAB)",
+    "area": "Watson Bay"
+  },
+  "hidden-package-018": {
+    "name": "EASTER EGG: GIANT GRAB",
+    "area": "Watson Bay",
+    "image": "/images/gta-6/maps/submissions/gta-6-easter-egg-giant-grab-easter-egg-1d1e2373-320.webp"
+  },
+  "easter-egg-063": {
+    "name": "HANGING BODY WITH ALLIGATORS",
+    "area": "Watson Bay",
+    "image": "/images/gta-6/maps/submissions/gta-6-hanging-body-with-alligators-easter-egg-d6d019dc-320.webp"
+  },
+  "easter-egg-002": {
+    "name": "EASTER EGG: FISHERWOMAN SWALLOWED BY A PYTHON",
+    "area": "Watson Bay",
+    "image": "/images/gta-6/maps/submissions/gta-6-fisherwoman-half-swallowed-by-a-snake-easter-egg-95f83857-320.webp"
+  },
+  "waink-curiosity-043": {
+    "name": "QR CODE: TRUTH SEEKER",
+    "area": "Watson Bay",
+    "image": "/images/gta-6/maps/submissions/gta-6-qr-code-truth-seeker-waink-curiosity-badf4af5-320.webp"
+  },
+  "waink-curiosity-071": {
+    "name": "#NOFLUSHERS",
+    "area": "Hamlet",
+    "image": "/images/gta-6/maps/submissions/gta-6-noflushers-waink-curiosity-2bb0eeb7-320.webp"
+  },
+  "easter-egg-055": {
+    "name": "GROVE STREET (SAN ANDREAS REFERENCE)",
+    "area": "Hamlet",
+    "image": "/images/gta-6/maps/submissions/gta-6-grove-street-city-town-c94abec0-320.webp"
+  },
+  "easter-egg-067": {
+    "name": "ARTIFICIAL LEG",
+    "area": "Hamlet",
+    "image": "/images/gta-6/maps/submissions/gta-6-artificial-leg-easter-egg-cfbee065-320.webp"
+  },
+  "easter-egg-019": {
+    "name": "ALIEN ENCOUNTER (ABANDONED BUILDING)",
+    "area": "Hamlet"
+  },
+  "easter-egg-085": {
+    "name": "VICE CITY PORTAL: FINAL STEP",
+    "area": "Hamlet",
+    "image": "/images/gta-6/maps/submissions/gta-6-portal-to-2001-final-step-easter-egg-f9e34456-320.webp"
+  },
+  "hidden-package-022": {
+    "name": "EASTER EGG: QR CODE (NOFLUSHERS)",
+    "area": "Hamlet",
+    "image": "/images/gta-6/maps/submissions/gta-6-easter-egg-qr-code-noflushers-hidden-package-334d19db-320.webp"
+  },
+  "easter-egg-031": {
+    "name": "DOG FAMILY",
+    "area": "Key Lento",
+    "image": "/images/gta-6/maps/submissions/gta-6-dog-family-easter-egg-0f6f4099-320.webp"
+  },
+  "easter-egg-061": {
+    "name": "HARMLESS CROCODILES (RIVERBANK)",
+    "area": "Watson Bay",
+    "image": "/images/gta-6/maps/submissions/gta-6-harmless-crocodiles-riverbank-easter-egg-6ffb1c20-320.webp"
+  },
+  "easter-egg-102": {
+    "name": "BANANA ROBBER'S CAR",
+    "area": "Watson Bay",
+    "image": "/images/gta-6/maps/submissions/gta-6-banana-robbers-car-easter-egg-f528af4f-320.webp"
+  },
+  "easter-egg-009": {
+    "name": "EASTER EGG: SOS PHONE VIDEO",
+    "area": "Watson Bay",
+    "image": "/images/gta-6/maps/submissions/gta-6-sos-phone-video-easter-egg-2e9bb7f0-320.webp"
+  },
+  "easter-egg-086": {
+    "name": "#SENDBEER SIGN",
+    "area": "Watson Bay",
+    "image": "/images/gta-6/maps/submissions/gta-6-sendbeer-sign-easter-egg-5b79e91c-320.webp"
+  },
+  "easter-egg-105": {
+    "name": "CARTEL BOAT",
+    "area": "Capri",
+    "image": "/images/gta-6/maps/submissions/gta-6-cartel-boat-easter-egg-7e0c91c2-320.webp"
+  },
+  "easter-egg-100": {
+    "name": "DISCO-POTTY",
+    "area": "Capri",
+    "image": "/images/gta-6/maps/submissions/gta-6-disco-potty-easter-egg-5dade36f-320.webp"
+  },
+  "waink-curiosity-072": {
+    "name": "#NOFLUSHERS FLYER (TOILET)",
+    "area": "Capri",
+    "image": "/images/gta-6/maps/submissions/gta-6-flocx-waink-curiosity-542ab0fc-320.webp"
+  },
+  "easter-egg-060": {
+    "name": "PHONE WITH AN ATTACK VIDEO (SMALL CAMP)",
+    "area": "Capri",
+    "image": "/images/gta-6/maps/submissions/gta-6-phone-with-an-attack-video-small-camp-easter-egg-848f9132-320.webp"
+  },
+  "hidden-package-076": {
+    "name": "EASTER EGG: BIRD NEST ON THE MAST",
+    "area": "Hamlet",
+    "image": "/images/gta-6/maps/submissions/gta-6-easter-egg-bird-nest-on-the-mast-easter-egg-2a7a9e83-320.webp"
+  },
+  "easter-egg-082": {
+    "name": "VICE CITY PORTAL: STEP 2",
+    "area": "Vice City",
+    "image": "/images/gta-6/maps/submissions/gta-6-portal-to-2001-step-2-easter-egg-abd680e2-320.webp"
+  },
+  "easter-egg-097": {
+    "name": "#NOFLUSHERS QR CODE (ZENITH GYM)",
+    "area": "Vice City",
+    "image": "/images/gta-6/maps/submissions/gta-6-noflushers-qr-code-zenith-gym-easter-egg-35996c87-320.webp"
+  },
+  "easter-egg-007": {
+    "name": "EASTER EGG: KILLER WHALE",
+    "area": "Gloriana Key",
+    "image": "/images/gta-6/maps/submissions/gta-6-killer-whale-easter-egg-51b6e82a-320.webp"
+  },
+  "waink-curiosity-042": {
+    "name": "POUT MAGAZINE",
+    "area": "Vice Beach",
+    "image": "/images/gta-6/maps/submissions/gta-6-pout-magazine-waink-curiosity-f0b8c798-320.webp"
+  },
+  "easter-egg-080": {
+    "name": "MAN UNDERWATER (KRAKEN SCULPTURE)",
+    "area": "Gloriana Key",
+    "image": "/images/gta-6/maps/submissions/gta-6-man-underwater-kraken-sculpture-easter-egg-d1b5f93f-320.webp"
+  },
+  "easter-egg-039": {
+    "name": "SCARFACE",
+    "area": "Vice Beach",
+    "image": "/images/gta-6/maps/submissions/gta-6-scarface-easter-egg-f70df2ea-320.webp"
+  },
+  "waink-curiosity-059": {
+    "name": "MANHOLE TAGS: HQ",
+    "area": "Vice Beach"
+  },
+  "easter-egg-046": {
+    "name": "DANTE'S BASEMENT (GLITCH)",
+    "area": "Vice City"
+  },
+  "easter-egg-013": {
+    "name": "EASTER EGG: QR CODE (REAL WEBSITE)",
+    "area": "Vice City",
+    "image": "/images/gta-6/maps/submissions/gta-6-qr-code-easter-egg-09033845-320.webp"
+  },
+  "easter-egg-065": {
+    "name": "PIANO PLAYING PREVIOUS GTA THEMES",
+    "area": "Vice City",
+    "image": "/images/gta-6/maps/submissions/gta-6-piano-playing-previous-gta-themes-easter-egg-1adb52f4-320.webp"
+  },
+  "easter-egg-094": {
+    "name": "FURRY MANSION HIDEOUT",
+    "area": "Vice Beach",
+    "image": "/images/gta-6/maps/submissions/gta-6-furry-mansion-hideout-easter-egg-c485a712-320.webp"
+  },
+  "easter-egg-037": {
+    "name": "#NOFLUSHERS QR CODE FLYER",
+    "area": "Vice Beach",
+    "image": "/images/gta-6/maps/submissions/gta-6-noflushers-qr-code-flyer-waink-cloning-chamber-easter-1f2a90e1-320.webp"
+  },
+  "easter-egg-089": {
+    "name": "#NOFLUSHERS QR CODE (SHOWER)",
+    "area": "Vice City",
+    "image": "/images/gta-6/maps/submissions/gta-6-noflushers-qr-code-shower-easter-egg-08ebd8d6-320.webp"
+  },
+  "easter-egg-038": {
+    "name": "MYSTERIOUS PURPLE DRANK",
+    "area": "Vice City"
+  },
+  "easter-egg-010": {
+    "name": "EASTER EGG: HAUNTED MARBELLE HOTEL",
+    "area": "Vice City",
+    "image": "/images/gta-6/maps/submissions/gta-6-easter-egg-haunted-marbelle-hotel-easter-egg-eb46d017-320.webp"
+  },
+  "easter-egg-026": {
+    "name": "DOMESTOBOT",
+    "area": "Vice City",
+    "image": "/images/gta-6/maps/submissions/gta-6-domestobot-easter-egg-335f0828-320.webp"
+  },
+  "easter-egg-084": {
+    "name": "KEYBOARD DEMO",
+    "area": "Emerald Springs",
+    "image": "/images/gta-6/maps/submissions/gta-6-keyboard-demo-easter-egg-d42870dd-320.webp"
+  },
+  "hidden-package-107": {
+    "name": "LICKABLE FROG",
+    "area": "Emerald Springs",
+    "image": "/images/gta-6/maps/submissions/gta-6-lickable-frog-easter-egg-c62f7a01-320.webp"
+  },
+  "easter-egg-032": {
+    "name": "CAT HOUSE",
+    "area": "Capri",
+    "image": "/images/gta-6/maps/submissions/gta-6-cat-house-easter-egg-71871f77-320.webp"
+  },
+  "waink-curiosity-044": {
+    "name": "#NOFLUSHERS QR CODE",
+    "area": "Capri"
+  },
+  "easter-egg-045": {
+    "name": "BREAKING BAD: PEST CONTROL FRONT",
+    "area": "Capri",
+    "image": "/images/gta-6/maps/submissions/gta-6-breaking-bad-pest-control-front-s5e3-hazard-pay-easter-00901c7b-320.webp"
+  },
+  "easter-egg-087": {
+    "name": "HALLOWEEN HOUSE WITH A GHOSTBUSTERS CAR",
+    "area": "Capri",
+    "image": "/images/gta-6/maps/submissions/gta-6-halloween-house-with-a-ghostbusters-car-easter-egg-565210c9-320.webp"
+  },
+  "hidden-package-097": {
+    "name": "EASTER EGG: HALLOWEEN HOUSE",
+    "area": "Capri"
+  },
+  "easter-egg-014": {
+    "name": "EASTER EGG: BUGSTAR VAN",
+    "area": "Capri"
+  },
+  "hidden-package-129": {
+    "name": "FOUNTAIN OF YOUTH",
+    "area": "Capri",
+    "image": "/images/gta-6/maps/submissions/gta-6-fountain-of-youth-easter-egg-f3dfbf36-320.webp"
+  },
+  "easter-egg-006": {
+    "name": "EASTER EGG: LUCIA POSSESSED",
+    "area": "Capri",
+    "image": "/images/gta-6/maps/submissions/gta-6-easter-egg-lucia-possessed-easter-egg-e78bdbe7-320.webp"
+  },
+  "easter-egg-109": {
+    "name": "SPLATTERED HOUSE",
+    "area": "Capri",
+    "image": "/images/gta-6/maps/submissions/gta-6-splattered-house-easter-egg-499489ae-320.webp"
+  },
+  "easter-egg-034": {
+    "name": "PINK LEOPARD DOG",
+    "area": "Capri",
+    "image": "/images/gta-6/maps/submissions/gta-6-pink-dog-th-a-mansion-easter-egg-2249107a-320.webp"
+  },
+  "easter-egg-108": {
+    "name": "RED DEAD REDEMPTION 2 - ASSAULT ON BRAITHWAITE MANOR",
+    "area": "Capri",
+    "image": "/images/gta-6/maps/submissions/gta-6-red-dead-redemption-2-assault-on-braithwaite-manor-eas-aed45f64-320.webp"
+  },
+  "hidden-package-091": {
+    "name": "EXPLODING BEACHED WHALE",
+    "area": "Capri",
+    "image": "/images/gta-6/maps/submissions/gta-6-beached-whale-hidden-package-8b76de92-320.webp"
+  },
+  "easter-egg-106": {
+    "name": "MINI FOOTBALL WITH DOG",
+    "area": "Port Gellhorn",
+    "image": "/images/gta-6/maps/submissions/gta-6-mini-football-with-dog-easter-egg-27b2b67a-320.webp"
+  },
+  "easter-egg-040": {
+    "name": "POOLSIDE PORN SET",
+    "area": "Port Gellhorn",
+    "image": "/images/gta-6/maps/submissions/gta-6-poolside-porn-set-easter-egg-80839dc5-320.webp"
+  },
+  "easter-egg-091": {
+    "name": "TOMMY VERCETTI GARDEN GNOME",
+    "area": "Port Gellhorn",
+    "image": "/images/gta-6/maps/submissions/gta-6-tommy-vercetti-garden-gnome-easter-egg-ede0c2a8-320.webp"
+  },
+  "waink-curiosity-041": {
+    "name": "QR CODE (STOP! DON'T FLUSH)",
+    "area": "Emerald Springs"
+  },
+  "easter-egg-041": {
+    "name": "LOCKED-UP BEAR",
+    "area": "Emerald Springs"
+  },
+  "easter-egg-090": {
+    "name": "#NOFLUSHERS QR CODE (WOMEN'S BATHROOM)",
+    "area": "Emerald Springs",
+    "image": "/images/gta-6/maps/submissions/gta-6-noflushers-qr-code-womens-bathroom-easter-egg-22f88ea9-320.webp"
+  },
+  "easter-egg-107": {
+    "name": "BUDDY? CHECK ON KYLE",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-buddy-check-on-kyle-easter-egg-1fc36fd4-320.webp"
+  },
+  "waink-curiosity-040": {
+    "name": "QR CODE (THE THIRSTY WOLF)",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-qr-code-the-thirsty-wolf-waink-curiosity-864df402-320.webp"
+  },
+  "easter-egg-093": {
+    "name": "THE VOICE IN THE TALL GRASS",
+    "area": "Belville",
+    "image": "/images/gta-6/maps/submissions/gta-6-the-voice-in-the-tall-grass-easter-egg-7e29cce5-320.webp"
+  },
+  "easter-egg-056": {
+    "name": "SELF-AWARE NPC HOUSE",
+    "area": "Belville",
+    "image": "/images/gta-6/maps/submissions/gta-6-self-aware-npc-house-easter-egg-2e347c79-320.webp"
+  },
+  "hidden-package-123": {
+    "name": "EASTER EGG: GTA SAN ANDREAS DEFINITIVE EDITION HOUSE",
+    "area": "Belville",
+    "image": "/images/gta-6/maps/submissions/gta-6-easter-egg-gta-sa-the-defintive-edition-hidden-package-f926bf87-320.webp"
+  },
+  "easter-egg-088": {
+    "name": "MANNEQUIN HOUSE",
+    "area": "Belville",
+    "image": "/images/gta-6/maps/submissions/gta-6-mannequin-house-easter-egg-c8e779f0-320.webp"
+  },
+  "easter-egg-008": {
+    "name": "EASTER EGG: SEX DOLL WAREHOUSE",
+    "area": "Vice City",
+    "image": "/images/gta-6/maps/submissions/gta-6-sex-dolls-warehouse-random-event-e8e1d5bd-320.webp"
+  },
+  "easter-egg-003": {
+    "name": "EASTER EGG: DEXTER'S APARTMENT",
+    "area": "Vice Beach"
+  },
+  "easter-egg-059": {
+    "name": "#NOFLUSHERS QR CODE (MEN'S BATHROOM)",
+    "area": "Waning Sands",
+    "image": "/images/gta-6/maps/submissions/gta-6-noflushers-qr-code-mens-bathroom-easter-egg-83514e56-320.webp"
+  },
+  "easter-egg-033": {
+    "name": "SPACESHIP SIGHTING",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-spaceship-easter-egg-f3ce9fe0-320.webp"
+  },
+  "easter-egg-049": {
+    "name": "OLD GOLIATH TREE CARVING",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-old-goliath-tree-carving-easter-egg-578b8a6a-320.webp"
+  },
+  "easter-egg-052": {
+    "name": "SEX TOY SHED",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-porn-shed-easter-egg-1d5eca93-320.webp"
+  },
+  "hidden-package-105": {
+    "name": "EASTER EGG: PORN STUDIO BASEMENT",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-porn-shoting-site-freaky-basment-random-event-b820d25a-320.webp"
+  },
+  "easter-egg-057": {
+    "name": "TOMMY VERCETTI? (VINEYARD)",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-tommy-vercetti-easter-egg-2cc025ef-320.webp"
+  },
+  "waink-curiosity-045": {
+    "name": "QR CODE: STOP! DON'T FLUSH",
+    "area": "Port Gellhorn",
+    "image": "/images/gta-6/maps/submissions/gta-6-stop-dont-flush-random-event-f037eb90-320.webp"
+  },
+  "easter-egg-005": {
+    "name": "EASTER EGG: SATAN",
+    "area": "Port Gellhorn",
+    "image": "/images/gta-6/maps/submissions/gta-6-easter-egg-satan-easter-egg-c10c9778-320.webp"
+  },
+  "waink-curiosity-048": {
+    "name": "#NOFLUSHERS POSTER (CHURCH)",
+    "area": "Port Gellhorn",
+    "image": "/images/gta-6/maps/submissions/gta-6-noflushers-poster-church-waink-curiosity-9f09d32a-320.webp"
+  },
+  "easter-egg-076": {
+    "name": "STRANDED HOVERCRAFT",
+    "area": "Port Gellhorn",
+    "image": "/images/gta-6/maps/submissions/gta-6-stranded-hovercraft-easter-egg-d687cb93-320.webp"
+  },
+  "easter-egg-099": {
+    "name": "FOUR HORSES MONUMENT (GLOBE)",
+    "area": "Port Gellhorn",
+    "image": "/images/gta-6/maps/submissions/gta-6-four-horses-monument-globe-easter-egg-312d9ac9-320.webp"
+  },
+  "easter-egg-048": {
+    "name": "#NOFLUSHERS QR CODE",
+    "area": "Port Gellhorn"
+  },
+  "waink-curiosity-047": {
+    "name": "ZOMBIE DEER TATTOO (WAINK)",
+    "area": "Port Gellhorn",
+    "image": "/images/gta-6/maps/submissions/gta-6-zombie-deer-tattoo-clothing-5106b0cb-320.webp"
+  },
+  "easter-egg-070": {
+    "name": "SATANIC ROOM (BENSON REAL ESTATE OFFICE)",
+    "area": "Port Gellhorn",
+    "image": "/images/gta-6/maps/submissions/gta-6-satanic-room-benson-real-estate-office-easter-egg-7d1c6c94-320.webp"
+  },
+  "easter-egg-066": {
+    "name": "BURNING HOUSE",
+    "area": "Port Gellhorn",
+    "image": "/images/gta-6/maps/submissions/gta-6-burning-house-easter-egg-77a4dcec-320.webp"
+  },
+  "easter-egg-101": {
+    "name": "GHOST CAT",
+    "area": "Port Gellhorn",
+    "image": "/images/gta-6/maps/submissions/gta-6-ghost-cat-easter-egg-c648cc03-320.webp"
+  },
+  "easter-egg-096": {
+    "name": "HIDDEN DOG ISLAND",
+    "area": "Port Gellhorn",
+    "image": "/images/gta-6/maps/submissions/gta-6-hidden-dog-island-easter-egg-08ef2a4c-320.webp"
+  },
+  "easter-egg-062": {
+    "name": "DEAD MAN UNDER THE BRIDGE",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-dead-man-under-the-bridge-easter-egg-2e28103d-320.webp"
+  },
+  "easter-egg-044": {
+    "name": "SUPER MARIO BLOCK",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-super-mario-game-easter-egg-17218e72-320.webp"
+  },
+  "easter-egg-011": {
+    "name": "EASTER EGG: MOREAU WATCHTOWER",
+    "area": "Ambrosia"
+  },
+  "easter-egg-012": {
+    "name": "EASTER EGG: MINESHAFT CARCASSES",
+    "area": "Ambrosia"
+  },
+  "easter-egg-042": {
+    "name": "GHOST (FOGGY ROAD)",
+    "area": "Ambrosia"
+  },
+  "easter-egg-103": {
+    "name": "TELEFON CALL",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-telefon-call-easter-egg-960dd918-320.webp"
+  },
+  "easter-egg-110": {
+    "name": "ALIEN ABDUCTION VIDEO",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-alien-abduction-video-easter-egg-eb99ffae-320.webp"
+  },
+  "waink-curiosity-069": {
+    "name": "#NOFLUSHERS QR CODE",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-noflushers-qr-code-easter-egg-0c95e783-320.webp"
+  },
+  "easter-egg-092": {
+    "name": "HIDDEN PARTY CAVE",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-hidden-party-cave-easter-egg-04fef452-320.webp"
+  },
+  "easter-egg-071": {
+    "name": "CARAVAN WITH TWO BODIES",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-caravan-with-two-bodies-easter-egg-4b2a7400-320.webp"
+  },
+  "easter-egg-098": {
+    "name": "MUSHROOM TRIP",
+    "area": "Waning Sands",
+    "image": "/images/gta-6/maps/submissions/gta-6-mushroom-trip-easter-egg-7c96ed86-320.webp"
+  },
+  "easter-egg-095": {
+    "name": "TEENAGE MUTANT NINJA TURTLES REFERENCE",
+    "area": "Waning Sands",
+    "image": "/images/gta-6/maps/submissions/gta-6-teenage-mutant-ninja-turtles-reference-easter-egg-fa39a0b5-320.webp"
+  },
+  "waink-curiosity-067": {
+    "name": "PAINTED CAT",
+    "area": "Waning Sands",
+    "image": "/images/gta-6/maps/submissions/gta-6-painted-cat-easter-egg-0bd4b593-320.webp"
+  },
+  "easter-egg-077": {
+    "name": "#NOFLUSHERS QR CODE (BAR BATHROOM)",
+    "area": "Waning Sands",
+    "image": "/images/gta-6/maps/submissions/gta-6-noflushers-qr-code-bar-bathroom-easter-egg-118c8078-320.webp"
+  },
+  "easter-egg-074": {
+    "name": "THE GHOST'S HOUSE",
+    "area": "Waning Sands",
+    "image": "/images/gta-6/maps/submissions/gta-6-the-ghosts-house-easter-egg-f5785030-320.webp"
+  },
+  "easter-egg-073": {
+    "name": "ST. LUCIA LIGHTHOUSE GHOSTS",
+    "area": "Waning Sands",
+    "image": "/images/gta-6/maps/submissions/gta-6-st-lucia-lighthouse-ghosts-easter-egg-2899b949-320.webp"
+  },
+  "easter-egg-075": {
+    "name": "THE GHOST SHIP",
+    "area": "Waning Sands",
+    "image": "/images/gta-6/maps/submissions/gta-6-the-ghost-ship-easter-egg-8613755f-320.webp"
+  },
+  "easter-egg-064": {
+    "name": "BUNKER (DOOR CODE 3612)",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-bunker-door-code-3612-easter-egg-771aa8a1-320.webp"
+  },
+  "easter-egg-068": {
+    "name": "CLONED BODIES BUNKER",
+    "area": "Ambrosia",
+    "image": "/images/gta-6/maps/submissions/gta-6-cloned-bodies-bunker-easter-egg-1bf558d1-320.webp"
+  },
+  "easter-egg-043": {
+    "name": "HYDE ISLAND KIDNAP CHALLENGE",
+    "area": "Ambrosia"
+  },
+  "easter-egg-035": {
+    "name": "SAW EASTER EGG",
+    "area": "Ambrosia"
+  }
+}

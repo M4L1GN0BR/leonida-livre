@@ -1,0 +1,24 @@
+# Leonida Livre
+
+Guia de fã de GTA VI em português com mapa interativo, senhas dos cofres, roteiros de easter eggs, armas lendárias e veículos. O progresso fica salvo no navegador ou no app para Windows.
+
+- [Abrir o Leonida Livre](https://m4l1gn0br.github.io/leonida-livre/)
+- [Baixar para Windows x64](https://github.com/M4L1GN0BR/leonida-livre/releases/latest/download/Leonida-Livre-Windows-x64.exe)
+
+## Desenvolvimento
+
+O GitHub Pages publica a pasta `docs` da branch `main`. A interface e as imagens dessa pasta também são usadas no app para Windows.
+
+Para abrir o site localmente, rode `python -m http.server 8000 --directory docs` na raiz e acesse `http://localhost:8000/`.
+
+`node LeonidaLivre/build-data.cjs` atualiza `docs/locais.js` e `docs/mapa-pontos.js` com os dados em `data` e as fichas em `LeonidaLivre`. O script também aceita o caminho de outro arquivo `locations.json`.
+
+Para compilar o app, extraia o pacote NuGet `Microsoft.Web.WebView2` em uma pasta local e rode este comando no Windows.
+
+```powershell
+./LeonidaLivre/build-windows.ps1 -WebViewPackage ./webview2 -OutputDirectory ./Entrega -BuildDirectory ./build/windows
+```
+
+## Créditos
+
+Arte do mapa e imagens do jogo © Rockstar Games. As coordenadas e os dados de referência foram adaptados do [Open GTA 6 Map de fbritoferreira](https://github.com/fbritoferreira/gta6), sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). As fichas exibem os créditos e links de cada fonte. O [Leaflet](https://leafletjs.com/) é distribuído com sua licença em `docs/vendor/leaflet/LICENSE`.

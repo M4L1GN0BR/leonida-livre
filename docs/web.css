@@ -1,0 +1,45 @@
+.web-actions {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: .55rem;
+}
+
+.windows-download {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding: .7rem .95rem;
+  border: 1px solid transparent;
+  border-radius: .85rem;
+  background: var(--sunset);
+  color: var(--ink);
+  font-weight: 750;
+  text-align: center;
+  text-decoration: none;
+}
+
+.windows-download:hover { border-color: var(--aqua); }
+.web-mobile { display: none; }
+
+@media (max-width: 1050px) {
+  .header-inner { flex-wrap: wrap; gap: .7rem 1rem; padding-block: .65rem; }
+  nav { column-gap: .95rem; }
+  .web-actions { grid-template-columns: max-content; }
+}
+
+@media (max-width: 760px) {
+  .web-mobile { display: inline-block; }
+  .web-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .web-actions .progress-card { min-width: 0; }
+  .web-actions .windows-download { font-size: .875rem; }
+  .route-details .web-mobile { margin-inline-start: .85rem; }
+  .map-panel { scroll-margin-block-start: .75rem; }
+  #web-map-back { text-align: left; }
+}
+
+@media (max-width: 470px) {
+  .web-actions { width: 100%; }
+  .web-actions .progress-card { padding-inline: .5rem; gap: .45rem; }
+  .web-actions .progress-dot { width: 1.7rem; height: 1.7rem; }
+}

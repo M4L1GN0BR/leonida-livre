@@ -1,0 +1,7 @@
+/.openai/
+/build/
+/Entrega/
+/node_modules/
+*.exe
+*.nupkg
+*.log
