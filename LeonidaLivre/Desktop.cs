@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Reflection;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
@@ -26,6 +27,9 @@ internal sealed class GuideWindow : Form
 {
     private const string LocalHost = "leonida-livre.example";
     private readonly WebView2 view;
+    private readonly StatusStrip updates;
+    private readonly ToolStripStatusLabel updateMessage;
+    private readonly ToolStripStatusLabel updateLink;
 
     public GuideWindow()
     {
@@ -37,6 +41,17 @@ internal sealed class GuideWindow : Form
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         view = new WebView2 { Dock = DockStyle.Fill, DefaultBackgroundColor = BackColor };
         Controls.Add(view);
+        updateMessage = new ToolStripStatusLabel { ForeColor = Color.White };
+        updateLink = new ToolStripStatusLabel("Baixar atualização")
+        {
+            IsLink = true,
+            LinkColor = Color.FromArgb(121, 241, 229),
+            ActiveLinkColor = Color.White,
+            VisitedLinkColor = Color.FromArgb(121, 241, 229)
+        };
+        updates = new StatusStrip { Visible = false, BackColor = BackColor, SizingGrip = false };
+        updates.Items.AddRange(new ToolStripItem[] { updateMessage, updateLink });
+        Controls.Add(updates);
     }
 
     protected override async void OnShown(EventArgs e)
@@ -67,6 +82,7 @@ internal sealed class GuideWindow : Form
                 OpenExternal(args.Uri);
             };
             browser.Navigate("https://" + LocalHost + "/index.html");
+            await ShowAvailableUpdateAsync();
         }
         catch (WebView2RuntimeNotFoundException)
         {
@@ -81,6 +97,16 @@ internal sealed class GuideWindow : Form
             MessageBox.Show(this, "Falha ao abrir o aplicativo.\n\n" + error.Message, "Leonida Livre", MessageBoxButtons.OK, MessageBoxIcon.Error);
             Close();
         }
+    }
+
+    private async Task ShowAvailableUpdateAsync()
+    {
+        var release = await UpdateChecker.CheckAsync();
+        if (release == null || IsDisposed) return;
+
+        updateMessage.Text = "Versão " + release.Version + " disponível";
+        updateLink.Click += (sender, args) => OpenExternal(release.Download.AbsoluteUri);
+        updates.Visible = true;
     }
 
     private void OpenExternal(string address)

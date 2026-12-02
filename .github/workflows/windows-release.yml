@@ -1,0 +1,73 @@
+name: Publicar app para Windows
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+concurrency:
+  group: windows-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Compilar o executável
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          if ($version -notmatch '\A[0-9]{1,4}(\.[0-9]{1,4}){2,3}\z' -or ([version] $version).Major -eq 0) {
+            throw 'A tag precisa ter o formato vAAAA.MM.DD ou vAAAA.MM.DD.N.'
+          }
+          $sdk = Join-Path $env:RUNNER_TEMP 'webview2'
+          $package = Join-Path $env:RUNNER_TEMP 'webview2.zip'
+          Invoke-WebRequest 'https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3405.78/microsoft.web.webview2.1.0.3405.78.nupkg' -OutFile $package
+          if ((Get-FileHash -LiteralPath $package).Hash -ne 'D035807B2AABA871E8C014759626F566E96934E6CE6F0587056EE81D5228C373') {
+            throw 'O pacote do WebView2 não corresponde ao hash esperado.'
+          }
+          Expand-Archive -LiteralPath $package -DestinationPath $sdk
+          ./LeonidaLivre/build-windows.ps1 -WebViewPackage $sdk -OutputDirectory ./Entrega -BuildDirectory (Join-Path $env:RUNNER_TEMP 'windows') -Version $version
+      - name: Publicar no GitHub Releases
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $file = './Entrega/Leonida-Livre-Windows-x64.exe'
+          $existing = gh release view $tag --json isDraft,assets --repo $env:GITHUB_REPOSITORY 2>$null
+          $release = $null
+          if ($LASTEXITCODE -eq 0) {
+            $release = $existing | ConvertFrom-Json
+            if (-not $release.isDraft) {
+              if ($release.assets.name -notcontains 'Leonida-Livre-Windows-x64.exe') {
+                throw 'A versão já foi publicada sem o executável.'
+              }
+              exit 0
+            }
+          }
+          $latest = gh release view --json tagName --jq .tagName --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -eq 0 -and $latest -match '\Av[0-9]{1,4}(\.[0-9]{1,4}){2,3}\z') {
+            $published = [version] $latest.Substring(1)
+            $candidate = [version] $tag.Substring(1)
+            if ($published.Revision -lt 0) { $published = [version] ($published.ToString() + '.0') }
+            if ($candidate.Revision -lt 0) { $candidate = [version] ($candidate.ToString() + '.0') }
+            if ($candidate -le $published) { throw "A versão precisa ser maior que $latest." }
+          }
+          if ($release) {
+            gh release upload $tag $file --clobber --repo $env:GITHUB_REPOSITORY
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            gh release edit $tag --draft=false --latest --repo $env:GITHUB_REPOSITORY
+          } else {
+            gh release create $tag $file --verify-tag --generate-notes --latest --title "Leonida Livre $tag" --repo $env:GITHUB_REPOSITORY
+          }
+          exit $LASTEXITCODE

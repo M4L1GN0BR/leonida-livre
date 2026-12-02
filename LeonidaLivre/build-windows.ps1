@@ -1,7 +1,8 @@
 param(
     [Parameter(Mandatory)] [string] $WebViewPackage,
     [Parameter(Mandatory)] [string] $OutputDirectory,
-    [Parameter(Mandatory)] [string] $BuildDirectory
+    [Parameter(Mandatory)] [string] $BuildDirectory,
+    [ValidatePattern('\A[0-9]{1,4}(\.[0-9]{1,4}){2,3}\z')] [string] $Version = '0.0.0.0'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -13,6 +14,9 @@ $build = (New-Item -ItemType Directory -Path $BuildDirectory -Force).FullName
 $payload = (New-Item -ItemType Directory -Path (Join-Path $build 'payload') -Force).FullName
 $interface = (New-Item -ItemType Directory -Path (Join-Path $payload 'interface') -Force).FullName
 $icon = Join-Path $build 'leonida.ico'
+$versionInfo = Join-Path $build 'FileVersion.cs'
+if (([version] $Version).Revision -lt 0) { $Version += '.0' }
+Set-Content -LiteralPath $versionInfo -Value "[assembly: System.Reflection.AssemblyFileVersion(`"$Version`")]" -Encoding ascii
 
 Add-Type -AssemblyName System.Drawing
 $bitmap = [System.Drawing.Bitmap]::new(64, 64)
@@ -76,10 +80,10 @@ Copy-Item -LiteralPath (Join-Path $package 'NOTICE.txt') -Destination (Join-Path
 
 $desktop = Join-Path $payload 'Leonida.Desktop.exe'
 & $compiler /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 "/out:$desktop" "/win32icon:$icon" `
-    /reference:System.Windows.Forms.dll /reference:System.Drawing.dll `
+    /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Net.Http.dll /reference:System.Runtime.Serialization.dll `
     "/reference:$(Join-Path $payload 'Microsoft.Web.WebView2.Core.dll')" `
     "/reference:$(Join-Path $payload 'Microsoft.Web.WebView2.WinForms.dll')" `
-    (Join-Path $PSScriptRoot 'Desktop.cs')
+    (Join-Path $PSScriptRoot 'Desktop.cs') (Join-Path $PSScriptRoot 'UpdateChecker.cs') $versionInfo
 if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar o aplicativo.' }
 
 $archive = Join-Path $build 'LeonidaLivre.zip'
@@ -87,7 +91,7 @@ Compress-Archive -Path (Join-Path $payload '*') -DestinationPath $archive -Compr
 $launcher = Join-Path $output 'Leonida-Livre-Windows-x64.exe'
 & $compiler /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 "/out:$launcher" "/win32icon:$icon" `
     /reference:System.Windows.Forms.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll `
-    "/resource:$archive,LeonidaLivre.zip" (Join-Path $PSScriptRoot 'Launcher.cs')
+    "/resource:$archive,LeonidaLivre.zip" (Join-Path $PSScriptRoot 'Launcher.cs') $versionInfo
 if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar o executável de distribuição.' }
 
 Get-Item -LiteralPath $launcher | Select-Object Name, Length, FullName
