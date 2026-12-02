@@ -7,12 +7,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-$webSource = Join-Path (Split-Path -Parent $PSScriptRoot) 'docs'
 $package = (Resolve-Path -LiteralPath $WebViewPackage).Path
 $output = (New-Item -ItemType Directory -Path $OutputDirectory -Force).FullName
 $build = (New-Item -ItemType Directory -Path $BuildDirectory -Force).FullName
 $payload = (New-Item -ItemType Directory -Path (Join-Path $build 'payload') -Force).FullName
-$interface = (New-Item -ItemType Directory -Path (Join-Path $payload 'interface') -Force).FullName
 $icon = Join-Path $build 'leonida.ico'
 $versionInfo = Join-Path $build 'FileVersion.cs'
 if (([version] $Version).Revision -lt 0) { $Version += '.0' }
@@ -51,27 +49,7 @@ try {
     $bitmap.Dispose()
 }
 
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'index.html') -Destination $interface
-foreach ($file in 'style.css', 'app.js', 'locais.js', 'guias.js', 'guias-adicionais.js', 'mapa.js', 'mapa-config.js', 'mapa-pontos.js') {
-    Copy-Item -LiteralPath (Join-Path $webSource $file) -Destination $interface
-}
-$weaponImages = Join-Path $webSource 'images/armas'
-$weaponImagePayload = (New-Item -ItemType Directory -Path (Join-Path $interface 'images/armas') -Force).FullName
-Get-ChildItem -LiteralPath $weaponImages -File -Filter '*.jpg' | ForEach-Object {
-    Copy-Item -LiteralPath $_.FullName -Destination $weaponImagePayload
-}
-$vehicleImages = Join-Path $webSource 'images/veiculos'
-$vehicleImagePayload = (New-Item -ItemType Directory -Path (Join-Path $interface 'images/veiculos') -Force).FullName
-Get-ChildItem -LiteralPath $vehicleImages -File -Filter '*.webp' | ForEach-Object {
-    Copy-Item -LiteralPath $_.FullName -Destination $vehicleImagePayload
-}
-$mapMedia = (New-Item -ItemType Directory -Path (Join-Path $interface 'images/mapa') -Force).FullName
-Copy-Item -LiteralPath (Join-Path $webSource 'images/mapa/rockstar-leonida.jpg') -Destination $mapMedia
-Copy-Item -LiteralPath (Join-Path $webSource 'images/mapa/detalhe') -Destination $mapMedia -Recurse -Force
-$leaflet = (New-Item -ItemType Directory -Path (Join-Path $interface 'vendor/leaflet') -Force).FullName
-foreach ($file in 'leaflet.js', 'leaflet.css', 'LICENSE') {
-    Copy-Item -LiteralPath (Join-Path $webSource "vendor/leaflet/$file") -Destination $leaflet
-}
+& (Join-Path $PSScriptRoot 'copy-guide.ps1') -Destination (Join-Path $payload 'interface')
 foreach ($file in 'Microsoft.Web.WebView2.Core.dll', 'Microsoft.Web.WebView2.WinForms.dll') {
     Copy-Item -LiteralPath (Join-Path $package "lib/net462/$file") -Destination $payload
 }
@@ -82,9 +60,10 @@ Copy-Item -LiteralPath (Join-Path $package 'NOTICE.txt') -Destination (Join-Path
 $desktop = Join-Path $payload 'Leonida.Desktop.exe'
 & $compiler /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 "/out:$desktop" "/win32icon:$icon" `
     /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Net.Http.dll /reference:System.Runtime.Serialization.dll `
+    /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll `
     "/reference:$(Join-Path $payload 'Microsoft.Web.WebView2.Core.dll')" `
     "/reference:$(Join-Path $payload 'Microsoft.Web.WebView2.WinForms.dll')" `
-    (Join-Path $PSScriptRoot 'Desktop.cs') (Join-Path $PSScriptRoot 'UpdateChecker.cs') $versionInfo
+    (Join-Path $PSScriptRoot 'Desktop.cs') (Join-Path $PSScriptRoot 'UpdateChecker.cs') (Join-Path $PSScriptRoot 'GuideUpdater.cs') $versionInfo
 if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar o aplicativo.' }
 
 $archive = Join-Path $build 'LeonidaLivre.zip'

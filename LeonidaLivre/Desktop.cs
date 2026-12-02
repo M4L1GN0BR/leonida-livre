@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
@@ -30,6 +31,8 @@ internal sealed class GuideWindow : Form
     private readonly StatusStrip updates;
     private readonly ToolStripStatusLabel updateMessage;
     private readonly ToolStripStatusLabel updateLink;
+    private readonly ToolStripStatusLabel guideStatus;
+    private readonly CancellationTokenSource guideCancellation = new CancellationTokenSource();
 
     public GuideWindow()
     {
@@ -50,7 +53,10 @@ internal sealed class GuideWindow : Form
             VisitedLinkColor = Color.FromArgb(121, 241, 229)
         };
         updates = new StatusStrip { Visible = false, BackColor = BackColor, SizingGrip = false };
-        updates.Items.AddRange(new ToolStripItem[] { updateMessage, updateLink });
+        updateMessage.Visible = false;
+        updateLink.Visible = false;
+        guideStatus = new ToolStripStatusLabel { ForeColor = Color.White, Visible = false };
+        updates.Items.AddRange(new ToolStripItem[] { updateMessage, updateLink, guideStatus });
         Controls.Add(updates);
     }
 
@@ -59,7 +65,14 @@ internal sealed class GuideWindow : Form
         base.OnShown(e);
         try
         {
-            string profile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LeonidaLivre", "Perfil");
+            string root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LeonidaLivre");
+            string profile = Path.Combine(root, "Perfil");
+            string guideCache = Path.Combine(root, "Guias-v1");
+            Version bundled = UpdateChecker.InstalledVersion;
+            Version cached = null;
+            try { cached = GuideUpdater.CachedVersion(guideCache, bundled); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
             var environment = await CoreWebView2Environment.CreateAsync(null, profile);
             if (IsDisposed) return;
             await view.EnsureCoreWebView2Async(environment);
@@ -68,7 +81,9 @@ internal sealed class GuideWindow : Form
             var browser = view.CoreWebView2;
             browser.Settings.AreHostObjectsAllowed = false;
             browser.Settings.IsWebMessageEnabled = false;
-            browser.SetVirtualHostNameToFolderMapping(LocalHost, Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "interface"), CoreWebView2HostResourceAccessKind.Deny);
+            string webRoot = cached == null ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "interface") : guideCache;
+            string guidePath = cached == null ? "/index.html" : "/" + cached + "/index.html";
+            browser.SetVirtualHostNameToFolderMapping(LocalHost, webRoot, CoreWebView2HostResourceAccessKind.Deny);
             browser.NewWindowRequested += (sender, args) =>
             {
                 args.Handled = true;
@@ -81,8 +96,8 @@ internal sealed class GuideWindow : Form
                 args.Cancel = true;
                 OpenExternal(args.Uri);
             };
-            browser.Navigate("https://" + LocalHost + "/index.html");
-            await ShowAvailableUpdateAsync();
+            browser.Navigate("https://" + LocalHost + guidePath);
+            await Task.WhenAll(ShowAvailableUpdateAsync(), RefreshGuideAsync(guideCache, cached ?? bundled));
         }
         catch (WebView2RuntimeNotFoundException)
         {
@@ -99,12 +114,46 @@ internal sealed class GuideWindow : Form
         }
     }
 
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        guideCancellation.Cancel();
+        base.OnFormClosed(e);
+    }
+
+    private async Task RefreshGuideAsync(string guideCache, Version current)
+    {
+        if (current.Major == 0) return;
+        try
+        {
+            var package = await GuideUpdater.CheckAsync(current, guideCancellation.Token);
+            if (package == null || IsDisposed) return;
+
+            ShowGuideStatus("Baixando atualização do guia…");
+            await GuideUpdater.InstallAsync(package, guideCache, guideCancellation.Token);
+            if (!IsDisposed) ShowGuideStatus("Guia atualizado. Reabra o app.");
+        }
+        catch (Exception error)
+        {
+            Debug.WriteLine(error);
+            if (!IsDisposed && guideStatus.Available) ShowGuideStatus("A atualização do guia será tentada ao reabrir.");
+        }
+    }
+
+    private void ShowGuideStatus(string message)
+    {
+        guideStatus.Text = message;
+        guideStatus.Visible = true;
+        updates.Visible = true;
+    }
+
     private async Task ShowAvailableUpdateAsync()
     {
         var release = await UpdateChecker.CheckAsync();
         if (release == null || IsDisposed) return;
 
         updateMessage.Text = "Versão " + release.Version + " disponível";
+        updateMessage.Visible = true;
+        updateLink.Visible = true;
         updateLink.Click += (sender, args) => OpenExternal(release.Download.AbsoluteUri);
         updates.Visible = true;
     }

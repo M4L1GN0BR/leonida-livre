@@ -21,16 +21,23 @@ Para compilar o app, extraia o pacote NuGet `Microsoft.Web.WebView2` em uma past
 ./LeonidaLivre/build-windows.ps1 -WebViewPackage ./webview2 -OutputDirectory ./Entrega -BuildDirectory ./build/windows
 ```
 
-## Atualizações do app para Windows
+## Atualizações do guia e do app para Windows
 
-Quando uma versão estiver pronta, crie uma tag `vAAAA.MM.DD` no commit publicado e envie a tag ao GitHub. Para uma segunda versão na mesma data, use `vAAAA.MM.DD.1` e aumente o último número nos lançamentos seguintes.
+Para publicar mapa, pontos, fotos e guias, envie uma tag `guia-v1-AAAA.MM.DD.N` no commit publicado. O GitHub empacota só a interface do guia. A partir da versão Windows `2026.12.02`, o app procura esses pacotes ao abrir com internet, verifica o arquivo e usa o conteúdo novo na próxima abertura. O guia disponível na máquina funciona offline e o progresso continua salvo no perfil local.
 
 ```powershell
-git tag v2026.12.02
-git push origin v2026.12.02
+git tag guia-v1-2026.12.02.2
+git push origin guia-v1-2026.12.02.2
 ```
 
-O GitHub Actions compila o executável do commit marcado e o publica no GitHub Releases. Ao abrir o Leonida Livre com internet, o app consulta a versão publicada e exibe **Baixar atualização** quando houver uma mais nova. Depois de baixar, abra o novo `.exe`. O progresso do app usa o mesmo perfil do Windows entre versões.
+Para mudanças no programa do Windows, crie uma tag `vAAAA.MM.DD` no commit publicado e envie a tag ao GitHub. Para uma segunda versão na mesma data, use `vAAAA.MM.DD.1` e aumente o último número nos lançamentos seguintes.
+
+```powershell
+git tag v2026.12.02.1
+git push origin v2026.12.02.1
+```
+
+O GitHub Actions compila o executável e o publica no GitHub Releases. O app mostra **Baixar atualização** quando houver um executável mais recente. Quem usa uma versão anterior à `2026.12.02` precisa baixar e abrir a nova versão uma vez para receber pacotes de conteúdo.
 
 ## Créditos
 

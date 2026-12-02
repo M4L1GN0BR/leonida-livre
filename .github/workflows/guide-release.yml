@@ -1,0 +1,52 @@
+name: Publicar conteúdo do guia
+
+on:
+  push:
+    tags:
+      - 'guia-v1-*.*.*'
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Empacotar o guia
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_NAME -notmatch '\Aguia-v1-[0-9]{1,4}(\.[0-9]{1,4}){2,3}\z') {
+            throw 'Use uma tag no formato guia-v1-AAAA.MM.DD.N.'
+          }
+          $guide = Join-Path $env:RUNNER_TEMP 'guia'
+          ./LeonidaLivre/copy-guide.ps1 -Destination $guide
+          Compress-Archive -Path (Join-Path $guide '*') -DestinationPath './Leonida-Livre-Guia.zip'
+      - name: Publicar o pacote de conteúdo
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $file = './Leonida-Livre-Guia.zip'
+          $existing = gh release view $tag --json isDraft,isPrerelease,assets --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            $release = $existing | ConvertFrom-Json
+            if (-not $release.isDraft) {
+              if (-not $release.isPrerelease -or $release.assets.name -notcontains 'Leonida-Livre-Guia.zip') {
+                throw 'A versão existente não é uma publicação válida do guia.'
+              }
+              exit 0
+            }
+            gh release upload $tag $file --clobber --repo $env:GITHUB_REPOSITORY
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            gh release edit $tag --draft=false --prerelease --latest=false --repo $env:GITHUB_REPOSITORY
+          } else {
+            gh release create $tag $file --verify-tag --prerelease --latest=false --title "Conteúdo do Leonida Livre $tag" --notes 'Pacote de mapa, pontos, fotos e guias para atualização no app para Windows.' --repo $env:GITHUB_REPOSITORY
+          }
+          exit $LASTEXITCODE
