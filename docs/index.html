@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mapa interativo grátis de GTA VI em português, com senhas de cofres, armas lendárias, carros raros e roteiros de easter eggs.">
+  <meta name="description" content="Mapa interativo grátis de GTA VI em português, com colecionáveis, atividades, assaltos, carros, senhas de cofres e guias de Leonida.">
   <meta name="theme-color" content="#160f24">
   <meta property="og:title" content="Leonida Livre | Mapa e guia de GTA VI">
   <meta property="og:description" content="Explore Leonida pelo navegador. Veja senhas de cofres, fotos de armas e veículos e guias de easter eggs em português.">
@@ -11,16 +11,16 @@
   <title>Leonida Livre | Mapa e guia de GTA VI</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=20261201-mapa">
+  <link rel="stylesheet" href="style.css?v=20261201-explorar">
   <link rel="stylesheet" href="web.css">
   <script defer src="vendor/leaflet/leaflet.js"></script>
   <script defer src="mapa-config.js?v=20261201-mapa"></script>
   <script defer src="mapa-pontos.js"></script>
   <script defer src="mapa.js?v=20261201-mapa"></script>
-  <script defer src="locais.js?v=20261201-classes"></script>
+  <script defer src="locais.js?v=20261201-explorar"></script>
   <script defer src="guias.js"></script>
   <script defer src="guias-adicionais.js"></script>
-  <script defer src="app.js?v=20261201-classes"></script>
+  <script defer src="app.js?v=20261201-explorar"></script>
   <script defer src="web.js"></script>
 </head>
 <body>
@@ -66,10 +66,15 @@
               <button type="button" data-category="vehicles" aria-pressed="false">Carros e veículos</button>
               <button type="button" data-category="eggs" aria-pressed="false">Easter eggs</button>
               <button type="button" data-category="weapons" aria-pressed="false">Armas lendárias</button>
+              <button type="button" data-category="pickups" aria-pressed="false">Armas no mapa</button>
               <button type="button" data-category="collectibles" aria-pressed="false">Colecionáveis</button>
+              <button type="button" data-category="activities" aria-pressed="false">Atividades</button>
+              <button type="button" data-category="robberies" aria-pressed="false">Assaltos</button>
+              <button type="button" data-category="events" aria-pressed="false">Eventos</button>
               <button type="button" data-category="safes" aria-pressed="false">Cofres</button>
               <button type="button" data-category="places" aria-pressed="false">Locais</button>
             </div>
+            <button id="point-types-open" class="route-link-button point-types-open" type="button" aria-haspopup="dialog" aria-controls="point-types" hidden>Tipos de ponto</button>
             <label class="catalog-filter" id="vehicle-filter" hidden>
               <span>Tipo de veículo</span>
               <select id="vehicle-type"><option value="">Todos os tipos</option></select>
@@ -90,7 +95,13 @@
               </select>
             </label>
           </div>
-          <div class="list-heading"><p id="result-count" aria-live="polite"></p><label><input type="checkbox" id="found-only"> Encontrados</label></div>
+          <div class="list-heading">
+            <p id="result-count" aria-live="polite"></p>
+            <div class="visit-filters">
+              <label><input type="checkbox" id="pending-only"> Pendentes</label>
+              <label><input type="checkbox" id="found-only"> Encontrados</label>
+            </div>
+          </div>
           <p class="storage-note" id="storage-note" hidden role="status">O armazenamento local está indisponível. As marcações duram até fechar ou recarregar.</p>
           <div class="results" id="resultados" aria-label="Resultados" tabindex="0">
             <ul id="list"></ul>
@@ -137,6 +148,7 @@
           <div class="map-heading"><span class="map-indicator" aria-hidden="true"></span><h2 id="map-title">Mapa de Leonida</h2></div>
           <div class="map-actions">
             <button type="button" id="reset-map">Visão geral</button>
+            <button type="button" id="map-night" aria-pressed="false">Modo noturno</button>
             <button type="button" id="map-fullscreen" aria-expanded="false" aria-controls="expanded-map" aria-haspopup="dialog">Tela cheia</button>
           </div>
         </div>
@@ -163,6 +175,22 @@
     </section>
   </main>
   <dialog id="expanded-map" aria-labelledby="map-title"></dialog>
+  <dialog id="point-types" aria-labelledby="point-types-title">
+    <form id="point-types-form" method="dialog" class="point-types-form">
+      <header class="guide-dialog-header">
+        <h2 id="point-types-title">Tipos de ponto</h2>
+        <button type="submit" value="cancel" class="dialog-close" aria-label="Fechar filtros">×</button>
+      </header>
+      <div class="point-types-toolbar">
+        <input type="search" id="point-types-query" aria-label="Buscar tipo de ponto" placeholder="Buscar tipo de ponto" autocomplete="off" autofocus>
+        <button id="point-types-all" class="route-link-button" type="button">Marcar todos</button>
+        <button id="point-types-none" class="route-link-button" type="button">Desmarcar todos</button>
+      </div>
+      <div id="point-types-list" class="point-types-list"></div>
+      <p id="point-types-empty" class="empty" hidden>Nenhum tipo encontrado.</p>
+      <footer class="guide-dialog-footer"><button type="submit" value="apply">Aplicar ao mapa</button></footer>
+    </form>
+  </dialog>
   <dialog id="egg-guide" aria-labelledby="egg-guide-title">
     <div class="guide-dialog-content">
       <header class="guide-dialog-header">

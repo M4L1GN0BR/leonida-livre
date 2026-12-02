@@ -10,6 +10,7 @@ const weaponImages = require('./armas-imagens.json');
 const vehicleImages = require('./veiculos-imagens.json');
 const getVehicleTypes = require('./vehicle-types.cjs');
 const vehicleClassGroups = require('./classes-veiculos.json');
+const { categoryFor, labelFor, expandedName, regions } = require('./map-point-taxonomy.cjs');
 const { sources: safeSources, cofres: safeDetails } = require('./cofres.json');
 const gtabaseOrigin = 'https://www.gtabase.com';
 global.window = {};
@@ -17,19 +18,6 @@ require(path.join(webSource, 'guias.js'));
 require(path.join(webSource, 'guias-adicionais.js'));
 const guides = window.leonidaEggGuides;
 const locationsById = new Map(locations.map((location) => [location.id, location]));
-const groups = {
-  vehicle: 'vehicles', safe: 'safes', card: 'collectibles', package: 'collectibles',
-  flamingo: 'collectibles', meteorite: 'collectibles', treasure: 'collectibles',
-  shop: 'places', civic: 'places', safehouse: 'places', food: 'places',
-  transport: 'places', leisure: 'places', building: 'places',
-};
-const labels = {
-  vehicle: 'Veículo', safe: 'Cofre', card: 'Carta colecionável', package: 'Pacote escondido',
-  flamingo: 'Flamingo', meteorite: 'Meteorito', treasure: 'Tesouro', shop: 'Loja',
-  civic: 'Serviço público', safehouse: 'Esconderijo', food: 'Comida e bebida',
-  transport: 'Transporte', leisure: 'Lazer', building: 'Edifício', other: 'Easter egg',
-  weapon: 'Arma lendária',
-};
 const priority = new Map([
   ['standout-vehicle-001', 0], ['easter-egg-003', 1], ['standout-vehicle-002', 2],
   ['safe-042', 3], ['standout-vehicle-003', 4], ['vehicle-spawn-001', 5],
@@ -69,7 +57,7 @@ function addGuideDetails(entry, guide, location) {
   const reference = references[referenceId];
   const pin = guide.pin ? locationsById.get(guide.pin) : location;
   const screenshot = pin?.screenshot ?? '';
-  const originalCategory = groups[location?.kind];
+  const originalCategory = categoryFor(location);
   entry.push(validScreenshot(screenshot), {
     ...(reference ? { referenceId, referenceImage: reference.image } : {}),
     ...(pin ? { mapId: pin.id, mapKind: pin.kind } : {}),
@@ -100,13 +88,15 @@ for (const location of locations) {
   const { id, kind, name, area, type } = location;
   const guide = guides[id];
   const weapon = kind === 'weapon' && (type === 'Unique Weapon' || legendaryWeapons[id]);
-  const category = guide ? 'eggs' : weapon ? 'weapons' : groups[kind];
+  const category = guide ? 'eggs' : weapon ? 'weapons' : categoryFor(location);
   if (!category || !id || !name || seen.has(id)) continue;
   seen.add(id);
   const label = category === 'eggs' ? 'Easter egg'
-    : type === 'Standout vehicle' ? 'Veículo especial' : labels[kind];
-  const title = category === 'eggs' ? name.replace(/^Easter Egg:\s*/i, '') : name;
-  const entry = [id, category, title, preciseAreas[id] ?? area ?? references[id]?.area ?? '', label, kind];
+    : category === 'weapons' ? 'Arma lendária' : labelFor(location);
+  const title = category === 'eggs' ? name.replace(/^Easter Egg:\s*/i, '')
+    : category === 'vehicles' ? name : expandedName(name);
+  const pointArea = preciseAreas[id] ?? (area || references[id]?.area || regions[location.region] || '');
+  const entry = [id, category, title, pointArea, label, kind];
   if (guide) addGuideDetails(entry, guide, location);
   if (category === 'vehicles') {
     const details = { vehicleTypes: getVehicleTypes(name) };
@@ -151,6 +141,10 @@ for (const location of locations) {
       alt: entry[2] + ' no GTA VI.',
     };
     entry.push(validScreenshot(location.screenshot), { weaponTip, weaponRoute, weaponAlias, weaponPhoto });
+  }
+  if (title !== name && !entry[7]?.originalName) {
+    entry[6] ??= '';
+    entry[7] = { ...entry[7], originalName: name };
   }
   entries.push(entry);
 }

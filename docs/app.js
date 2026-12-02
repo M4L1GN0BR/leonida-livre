@@ -2,6 +2,7 @@
 
 const mapOrigin = 'https://fbritoferreira.github.io/gta6/';
 const referenceMap = 'https://www.gtabase.com/gta-6/map/?feature=easter-eggs';
+const publicMap = 'https://m4l1gn0br.github.io/leonida-livre/';
 const storageKey = 'leonida-livre.encontrados.v1';
 const routeStorageKey = 'leonida-livre.roteiros.v1';
 const initialLimit = 36;
@@ -13,9 +14,13 @@ const categories = {
   vehicles: { hash: 'carros', icon: '◆', label: 'Veículo', title: 'Carros e veículos', placeholder: 'Nome, classe ou região' },
   eggs: { hash: 'segredos', icon: '✦', label: 'Easter egg' },
   weapons: { hash: 'armas-lendarias', icon: '✧', label: 'Arma lendária', title: 'Armas lendárias', placeholder: 'Nome da arma ou região' },
-  collectibles: { hash: 'colecionaveis', icon: '●', label: 'Colecionável' },
+  pickups: { hash: 'armas', icon: '✧', label: 'Arma', title: 'Armas no mapa' },
+  collectibles: { hash: 'colecionaveis', icon: '●', label: 'Colecionável', title: 'Colecionáveis' },
+  activities: { hash: 'atividades', icon: '★', label: 'Atividade', title: 'Atividades' },
+  robberies: { hash: 'assaltos', icon: '◇', label: 'Assalto', title: 'Assaltos' },
+  events: { hash: 'eventos', icon: '!', label: 'Evento', title: 'Eventos aleatórios' },
   safes: { hash: 'cofres', icon: '▣', label: 'Cofre', title: 'Cofres', placeholder: 'Local, região ou senha' },
-  places: { hash: 'locais', icon: '⌖', label: 'Local' },
+  places: { hash: 'locais', icon: '⌖', label: 'Local', title: 'Locais e serviços' },
 };
 const safeLabels = {
   known: 'Senha confirmada',
@@ -58,6 +63,7 @@ const entries = window.leonidaPlaces.map(([id, category, name, area, type, kind,
   const vehicleClassLabel = vehicleClassLabels[details.vehicleClass];
   return {
     id, category, name, area, type, kind, guide, screenshot, vehicleTypeLabel, vehicleClassLabel, ...details,
+    typeKey: `${category}:${type}`,
     point: mapPoints[details.mapId ?? id],
     searchText: normalize([name, area, type, categories[category].label,
       category === 'eggs' ? guide.title + ' segredo' : details.weaponTip, details.weaponAlias,
@@ -65,15 +71,21 @@ const entries = window.leonidaPlaces.map(([id, category, name, area, type, kind,
   };
 });
 const entriesById = new Map(entries.map((entry) => [entry.id, entry]));
-const state = { category: 'all', limit: initialLimit, selected: null };
+const state = { category: 'all', limit: initialLimit, selected: null, pointTypes: null };
 const query = byId('query');
 const foundOnly = byId('found-only');
+const pendingOnly = byId('pending-only');
 const list = byId('list');
 const results = byId('resultados');
 const map = window.createLeonidaMap(byId('map-frame'), selectMapPin, showMapChoices);
 const safeStatus = byId('safe-status');
 const vehicleType = byId('vehicle-type');
 const vehicleClass = byId('vehicle-class');
+const pointTypesDialog = byId('point-types');
+const pointTypesList = byId('point-types-list');
+const pointTypesQuery = byId('point-types-query');
+const pointTypesOpen = byId('point-types-open');
+const typesBySection = indexPointTypes();
 vehicleType.append(...Object.entries(vehicleTypeLabels).map(([type, label]) => new Option(label, type)));
 updateVehicleClassOptions();
 const guideDialog = byId('egg-guide');
@@ -103,6 +115,58 @@ function updateVehicleClassOptions() {
     .filter(([key]) => available.has(key))
     .map(([key, label]) => new Option(label, key)));
   if (available.has(previousClass)) vehicleClass.value = previousClass;
+}
+
+function indexPointTypes() {
+  const sections = new Map(Object.keys(categories).map((category) => [category, new Map()]));
+  for (const entry of entries) {
+    for (const section of new Set(['all', entry.category, entry.originalCategory])) {
+      const types = sections.get(section);
+      if (!types) continue;
+      const count = (types.get(entry.typeKey)?.count ?? 0) + 1;
+      types.set(entry.typeKey, { key: entry.typeKey, label: entry.type, group: entry.category, count });
+    }
+  }
+  return sections;
+}
+
+function openPointTypes() {
+  const groups = new Map();
+  const allTypes = [...typesBySection.get(state.category).values()]
+    .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
+  for (const type of allTypes) {
+    if (!groups.has(type.group)) {
+      const fieldset = element('fieldset', 'point-type-group');
+      const category = categories[type.group];
+      fieldset.append(element('legend', '', category.title ?? category.label));
+      groups.set(type.group, fieldset);
+    }
+    const option = element('label', 'point-type-option');
+    option.dataset.search = normalize(type.label);
+    const check = element('input', '');
+    check.type = 'checkbox';
+    check.value = type.key;
+    check.checked = state.pointTypes?.has(type.key) ?? true;
+    option.append(check, element('span', '', type.label), element('span', 'point-type-count', number.format(type.count)));
+    groups.get(type.group).append(option);
+  }
+  pointTypesList.replaceChildren(...groups.values());
+  pointTypesQuery.value = '';
+  byId('point-types-empty').hidden = true;
+  pointTypesDialog.showModal();
+}
+
+function searchPointTypes() {
+  const terms = normalize(pointTypesQuery.value).trim().split(/\s+/);
+  let matches = false;
+  for (const group of pointTypesList.children) {
+    for (const option of group.querySelectorAll('.point-type-option')) {
+      option.hidden = !terms.every((term) => option.dataset.search.includes(term));
+    }
+    group.hidden = !group.querySelector('.point-type-option:not([hidden])');
+    if (!group.hidden) matches = true;
+  }
+  byId('point-types-empty').hidden = matches;
 }
 
 function loadProgress() {
@@ -223,6 +287,8 @@ function render() {
   byId('safe-filter').hidden = !safes;
   byId('vehicle-filter').hidden = !vehicles;
   byId('vehicle-class-filter').hidden = !vehicles || vehicleClass.options.length === 1;
+  pointTypesOpen.hidden = typesBySection.get(state.category).size < 2;
+  pointTypesOpen.textContent = state.pointTypes ? `Tipos de ponto (${number.format(state.pointTypes.size)})` : 'Tipos de ponto';
   const selectedVehicleType = vehicles ? vehicleType.value : '';
   const selectedVehicleClass = vehicles ? vehicleClass.value : '';
   const terms = normalize(query.value).trim().split(/\s+/).filter(Boolean);
@@ -230,8 +296,10 @@ function render() {
     (state.category === 'all' || entry.category === state.category || entry.originalCategory === state.category) &&
     (!selectedVehicleType || entry.vehicleTypes?.includes(selectedVehicleType)) &&
     (!selectedVehicleClass || entry.vehicleClass === selectedVehicleClass) &&
+    (!state.pointTypes || state.pointTypes.has(entry.typeKey)) &&
     (!safes || !safeStatus.value || entry.safe?.status === safeStatus.value) &&
-    (!foundOnly.checked || found.has(entry.id)) && terms.every((term) => entry.searchText.includes(term)));
+    (!foundOnly.checked || found.has(entry.id)) && (!pendingOnly.checked || !found.has(entry.id)) &&
+    terms.every((term) => entry.searchText.includes(term)));
   map.pins(activeRoute ? [] : matches, found);
   if (!activeRoute && state.selected && !matches.includes(state.selected)) {
     state.selected = null;
@@ -241,7 +309,7 @@ function render() {
   const focusedId = document.activeElement?.dataset[focusKey];
   list.replaceChildren(...matches.slice(0, state.limit).map(createResult));
   if (!matches.length) {
-    list.append(element('li', 'empty', foundOnly.checked ? 'Nenhuma descoberta com estes filtros.' : 'Nenhum local encontrado. Tente outro nome ou região.'));
+    list.append(element('li', 'empty', 'Nenhum ponto corresponde aos filtros.'));
   }
   if (focusedId) {
     const next = Array.from(list.querySelectorAll(`[data-${focusKey}]`)).find((button) => button.dataset[focusKey] === focusedId);
@@ -320,6 +388,13 @@ function createMapDetails(entry) {
   );
   if (entry.area) card.append(element('p', 'map-detail-area', entry.area));
   if (entry.safe) appendSafeDetails(card, entry.safe);
+  if (!entry.guide && !entry.safe) {
+    const source = element('a', 'map-detail-source', 'Ver detalhes na fonte');
+    source.href = `${mapOrigin}?${new URLSearchParams({ id: entry.id })}`;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    card.append(source);
+  }
   if (entry.vehiclePhoto) {
     const photo = locationPhoto(entry.vehiclePhoto);
     photo.classList.add('map-vehicle-photo');
@@ -352,7 +427,28 @@ function createMapDetails(entry) {
     render();
   });
   actions.append(mark);
-  card.append(actions);
+  const share = element('button', 'map-detail-action', 'Copiar link');
+  share.type = 'button';
+  const fallback = element('input', 'point-link');
+  fallback.type = 'url';
+  fallback.readOnly = true;
+  fallback.hidden = true;
+  fallback.setAttribute('aria-label', 'Link do ponto');
+  share.addEventListener('click', async () => {
+    const url = new URL(publicMap);
+    url.hash = new URLSearchParams({ p: entry.id }).toString();
+    try {
+      await navigator.clipboard.writeText(url.href);
+      share.textContent = 'Link copiado ✓';
+    } catch {
+      fallback.value = url.href;
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+    }
+  });
+  actions.append(share);
+  card.append(actions, fallback);
   return card;
 }
 
@@ -661,6 +757,7 @@ function changeCategory(category) {
   if (category !== state.category) {
     state.category = category;
     state.selected = null;
+    state.pointTypes = null;
     navigateMap();
   }
   resetResults();
@@ -668,8 +765,25 @@ function changeCategory(category) {
 
 function syncHash() {
   const hash = location.hash.slice(1);
+  if (hash.startsWith('p=')) {
+    const entry = entriesById.get(new URLSearchParams(hash).get('p'));
+    if (!entry?.point) return false;
+    query.value = '';
+    foundOnly.checked = false;
+    pendingOnly.checked = false;
+    vehicleType.value = '';
+    updateVehicleClassOptions();
+    vehicleClass.value = '';
+    safeStatus.value = '';
+    state.pointTypes = null;
+    changeCategory(entry.category);
+    selectMapPin(entry);
+    byId('mapa').scrollIntoView({ block: 'start' });
+    return true;
+  }
   const category = Object.keys(categories).find((key) => categories[key].hash === hash);
   if (category) changeCategory(category);
+  return false;
 }
 
 byId('filters').addEventListener('click', (event) => {
@@ -687,6 +801,7 @@ for (const link of document.querySelectorAll('nav [data-nav]')) {
     if ((category === 'weapons' || category === 'safes') && state.category !== category) {
       query.value = '';
       foundOnly.checked = false;
+      pendingOnly.checked = false;
     }
     history.pushState(null, '', `#${categories[category].hash}`);
     changeCategory(category);
@@ -701,12 +816,38 @@ vehicleType.addEventListener('change', () => {
   resetResults();
 });
 vehicleClass.addEventListener('change', resetResults);
-foundOnly.addEventListener('change', resetResults);
+pointTypesOpen.addEventListener('click', openPointTypes);
+pointTypesQuery.addEventListener('input', searchPointTypes);
+byId('point-types-form').addEventListener('submit', (event) => {
+  if (event.submitter?.value !== 'apply') return;
+  const checked = [...pointTypesList.querySelectorAll('input:checked')].map((box) => box.value);
+  state.pointTypes = checked.length === typesBySection.get(state.category).size ? null : new Set(checked);
+  resetResults();
+});
+for (const [id, checked] of [['point-types-all', true], ['point-types-none', false]]) {
+  byId(id).addEventListener('click', () => {
+    for (const box of pointTypesList.querySelectorAll('input')) box.checked = checked;
+  });
+}
+foundOnly.addEventListener('change', () => {
+  if (foundOnly.checked) pendingOnly.checked = false;
+  resetResults();
+});
+pendingOnly.addEventListener('change', () => {
+  if (pendingOnly.checked) foundOnly.checked = false;
+  resetResults();
+});
+byId('map-night').addEventListener('click', (event) => {
+  const button = event.currentTarget;
+  const night = byId('map-frame').classList.toggle('map-night');
+  button.setAttribute('aria-pressed', String(night));
+});
 byId('progress').addEventListener('click', () => {
   closeRoute();
   foundOnly.checked = !foundOnly.checked;
   if (foundOnly.checked) {
     query.value = '';
+    pendingOnly.checked = false;
     history.replaceState(null, '', '#mapa');
     changeCategory('all');
   } else {
@@ -768,11 +909,11 @@ byId('reset-map').addEventListener('click', () => {
   render();
 });
 
-syncHash();
+const openedSharedPoint = syncHash();
 const resumeEntry = entriesById.get(routeStore.activeId);
 if (resumeEntry?.guide?.steps && !location.hash && Object.hasOwn(categories, routeStore.activeCategory)) {
   state.category = routeStore.activeCategory;
 }
 navigateMap();
 render();
-if (resumeEntry?.guide?.steps) openRoute(resumeEntry);
+if (resumeEntry?.guide?.steps && !openedSharedPoint) openRoute(resumeEntry);
