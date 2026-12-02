@@ -118,6 +118,7 @@ internal sealed class GuideWindow : Form
             case "fbritoferreira.github.io":
             case "github.com":
             case "gta6pocket.com":
+            case "www.ign.com":
             case "www.theclick.gg":
             case "www.gta6tracker.org":
             case "gta6wiki.eu":
