@@ -9,6 +9,7 @@ const legendaryWeapons = require('./armas-lendarias.json');
 const weaponImages = require('./armas-imagens.json');
 const vehicleImages = require('./veiculos-imagens.json');
 const getVehicleTypes = require('./vehicle-types.cjs');
+const vehicleClassGroups = require('./classes-veiculos.json');
 const { sources: safeSources, cofres: safeDetails } = require('./cofres.json');
 const gtabaseOrigin = 'https://www.gtabase.com';
 global.window = {};
@@ -91,6 +92,8 @@ function safeInfo(id, location) {
   };
 }
 
+const vehicleClasses = new Map(Object.entries(vehicleClassGroups)
+  .flatMap(([vehicleClass, names]) => names.map((name) => [name, vehicleClass])));
 const entries = [];
 const seen = new Set();
 for (const location of locations) {
@@ -107,6 +110,8 @@ for (const location of locations) {
   if (guide) addGuideDetails(entry, guide, location);
   if (category === 'vehicles') {
     const details = { vehicleTypes: getVehicleTypes(name) };
+    const vehicleClass = vehicleClasses.get(name);
+    if (vehicleClass) details.vehicleClass = vehicleClass;
     const vehicleImage = vehicleImages[id];
     if (vehicleImage?.name === name) {
       const { file, type: photoType, url } = vehicleImage;

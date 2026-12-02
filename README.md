@@ -35,3 +35,5 @@ O GitHub Actions compila o executável do commit marcado e o publica no GitHub R
 ## Créditos
 
 Arte do mapa e imagens do jogo © Rockstar Games. As coordenadas e os dados de referência foram adaptados do [Open GTA 6 Map de fbritoferreira](https://github.com/fbritoferreira/gta6), sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). As fichas exibem os créditos e links de cada fonte. O [Leaflet](https://leafletjs.com/) é distribuído com sua licença em `docs/vendor/leaflet/LICENSE`.
+
+As classes dos carros e utilitários em `LeonidaLivre/classes-veiculos.json` foram conferidas nos catálogos do [GTABase](https://www.gtabase.com/gta-6/vehicles/) e do [GTADb](https://gtadb.io/gta-6/vehicles).

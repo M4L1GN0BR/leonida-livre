@@ -10,7 +10,7 @@ const number = new Intl.NumberFormat('pt-BR');
 const normalize = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const categories = {
   all: { hash: 'mapa' },
-  vehicles: { hash: 'carros', icon: '◆', label: 'Veículo', title: 'Carros e veículos', placeholder: 'Nome do veículo ou região' },
+  vehicles: { hash: 'carros', icon: '◆', label: 'Veículo', title: 'Carros e veículos', placeholder: 'Nome, classe ou região' },
   eggs: { hash: 'segredos', icon: '✦', label: 'Easter egg' },
   weapons: { hash: 'armas-lendarias', icon: '✧', label: 'Arma lendária', title: 'Armas lendárias', placeholder: 'Nome da arma ou região' },
   collectibles: { hash: 'colecionaveis', icon: '●', label: 'Colecionável' },
@@ -34,17 +34,34 @@ const vehicleTypeLabels = {
   heavy: 'Caminhões, ônibus e motorhomes',
   other: 'Outros veículos',
 };
+const vehicleClassLabels = {
+  'off-road': 'Off-road',
+  muscle: 'Potentes (Muscle)',
+  sports: 'Esportivos',
+  super: 'Superesportivos',
+  coupe: 'Cupês',
+  sedan: 'Sedãs',
+  suv: 'SUVs',
+  pickup: 'Picapes',
+  van: 'Vans',
+  utility: 'Utilitários',
+  commercial: 'Comerciais',
+  industrial: 'Industriais',
+  service: 'Serviço',
+  military: 'Militares',
+};
 const mapPoints = window.leonidaMapPoints;
 
 const entries = window.leonidaPlaces.map(([id, category, name, area, type, kind, screenshot, details = {}]) => {
   const guide = category === 'weapons' ? createWeaponGuide(name, details) : window.leonidaEggGuides[id];
   const vehicleTypeLabel = details.vehicleTypes?.map((type) => vehicleTypeLabels[type]).join(' / ');
+  const vehicleClassLabel = vehicleClassLabels[details.vehicleClass];
   return {
-    id, category, name, area, type, kind, guide, screenshot, vehicleTypeLabel, ...details,
+    id, category, name, area, type, kind, guide, screenshot, vehicleTypeLabel, vehicleClassLabel, ...details,
     point: mapPoints[details.mapId ?? id],
     searchText: normalize([name, area, type, categories[category].label,
       category === 'eggs' ? guide.title + ' segredo' : details.weaponTip, details.weaponAlias,
-      details.originalName, vehicleTypeLabel, details.safe?.code, safeLabels[details.safe?.status]].filter(Boolean).join(' ')),
+      details.originalName, vehicleTypeLabel, vehicleClassLabel, details.safe?.code, safeLabels[details.safe?.status]].filter(Boolean).join(' ')),
   };
 });
 const entriesById = new Map(entries.map((entry) => [entry.id, entry]));
@@ -56,7 +73,9 @@ const results = byId('resultados');
 const map = window.createLeonidaMap(byId('map-frame'), selectMapPin, showMapChoices);
 const safeStatus = byId('safe-status');
 const vehicleType = byId('vehicle-type');
+const vehicleClass = byId('vehicle-class');
 vehicleType.append(...Object.entries(vehicleTypeLabels).map(([type, label]) => new Option(label, type)));
+updateVehicleClassOptions();
 const guideDialog = byId('egg-guide');
 const found = loadProgress();
 const routeStore = loadRouteStore();
@@ -69,6 +88,21 @@ function createWeaponGuide(name, { weaponTip, weaponRoute }) {
     title: name,
     summary: weaponTip || 'Veja o marcador para localizar esta variante no mapa.',
   };
+}
+
+function updateVehicleClassOptions() {
+  const previousClass = vehicleClass.value;
+  const selectedType = vehicleType.value;
+  const available = new Set();
+  for (const entry of entries) {
+    if (entry.vehicleClass && (!selectedType || entry.vehicleTypes.includes(selectedType))) {
+      available.add(entry.vehicleClass);
+    }
+  }
+  vehicleClass.replaceChildren(new Option('Todas as classes', ''), ...Object.entries(vehicleClassLabels)
+    .filter(([key]) => available.has(key))
+    .map(([key, label]) => new Option(label, key)));
+  if (available.has(previousClass)) vehicleClass.value = previousClass;
 }
 
 function loadProgress() {
@@ -145,7 +179,7 @@ function createResult(entry) {
   }
   const copy = element('span', 'result-copy');
   const safeInfo = entry.safe?.code ? safeLabels[entry.safe.status] + ' ' + entry.safe.code : safeLabels[entry.safe?.status];
-  copy.append(element('span', 'result-name', title), element('span', 'result-meta', [safeInfo ?? entry.vehicleTypeLabel ?? entry.type, entry.area].filter(Boolean).join(' · ')));
+  copy.append(element('span', 'result-name', title), element('span', 'result-meta', [safeInfo ?? entry.vehicleClassLabel ?? entry.vehicleTypeLabel ?? entry.type, entry.area].filter(Boolean).join(' · ')));
   open.append(icon, copy);
   row.append(open);
 
@@ -188,11 +222,14 @@ function render() {
   query.placeholder = category.placeholder ?? 'Nome ou região';
   byId('safe-filter').hidden = !safes;
   byId('vehicle-filter').hidden = !vehicles;
+  byId('vehicle-class-filter').hidden = !vehicles || vehicleClass.options.length === 1;
   const selectedVehicleType = vehicles ? vehicleType.value : '';
+  const selectedVehicleClass = vehicles ? vehicleClass.value : '';
   const terms = normalize(query.value).trim().split(/\s+/).filter(Boolean);
   const matches = entries.filter((entry) =>
     (state.category === 'all' || entry.category === state.category || entry.originalCategory === state.category) &&
     (!selectedVehicleType || entry.vehicleTypes?.includes(selectedVehicleType)) &&
+    (!selectedVehicleClass || entry.vehicleClass === selectedVehicleClass) &&
     (!safes || !safeStatus.value || entry.safe?.status === safeStatus.value) &&
     (!foundOnly.checked || found.has(entry.id)) && terms.every((term) => entry.searchText.includes(term)));
   map.pins(activeRoute ? [] : matches, found);
@@ -278,7 +315,7 @@ function showMapChoices(point, group) {
 function createMapDetails(entry) {
   const card = element('section', 'map-detail');
   card.append(
-    element('p', 'map-detail-category', [entry.type, entry.vehicleTypeLabel].filter(Boolean).join(' · ')),
+    element('p', 'map-detail-category', [entry.type, entry.vehicleClassLabel ?? entry.vehicleTypeLabel].filter(Boolean).join(' · ')),
     element('h3', '', entry.guide?.title ?? entry.name),
   );
   if (entry.area) card.append(element('p', 'map-detail-area', entry.area));
@@ -659,7 +696,11 @@ for (const link of document.querySelectorAll('nav [data-nav]')) {
 window.addEventListener('hashchange', syncHash);
 query.addEventListener('input', resetResults);
 safeStatus.addEventListener('change', resetResults);
-vehicleType.addEventListener('change', resetResults);
+vehicleType.addEventListener('change', () => {
+  updateVehicleClassOptions();
+  resetResults();
+});
+vehicleClass.addEventListener('change', resetResults);
 foundOnly.addEventListener('change', resetResults);
 byId('progress').addEventListener('click', () => {
   closeRoute();
