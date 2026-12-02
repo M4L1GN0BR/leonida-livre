@@ -20,6 +20,16 @@
 }
 
 .windows-download:hover { border-color: var(--aqua); }
+
+.windows-update-note {
+  grid-column: 1 / -1;
+  max-width: 25rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.windows-update-note a { text-underline-offset: .18em; }
 .web-mobile { display: none; }
 
 @media (max-width: 1050px) {
