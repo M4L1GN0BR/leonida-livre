@@ -79,7 +79,51 @@ window.createLeonidaMap = function createLeonidaMap(container, onSelect, onOverl
   }
 
   view.on('moveend', paint);
-  new ResizeObserver(() => view.invalidateSize({ pan: false })).observe(container);
+  new ResizeObserver(() => view.invalidateSize()).observe(container);
+  const panel = container.closest('.map-panel');
+  const expandedMap = document.getElementById('expanded-map');
+  const fullscreenButton = document.getElementById('map-fullscreen');
+  const originalPosition = document.createComment('map position');
+  panel.before(originalPosition);
+  let ownsFullscreen = false;
+
+  function closeExpanded(restoreFocus = true) {
+    if (!expandedMap.contains(panel)) return;
+    if (expandedMap.open) expandedMap.close();
+    originalPosition.after(panel);
+    fullscreenButton.textContent = 'Tela cheia';
+    fullscreenButton.setAttribute('aria-expanded', 'false');
+    const exitFullscreen = ownsFullscreen && document.fullscreenElement === document.documentElement;
+    ownsFullscreen = false;
+    if (exitFullscreen) document.exitFullscreen().catch(() => {});
+    if (restoreFocus) fullscreenButton.focus({ preventScroll: true });
+  }
+
+  fullscreenButton.addEventListener('click', async () => {
+    if (expandedMap.open) {
+      closeExpanded();
+      return;
+    }
+    expandedMap.append(panel);
+    fullscreenButton.textContent = 'Sair da tela cheia';
+    fullscreenButton.setAttribute('aria-expanded', 'true');
+    expandedMap.showModal();
+    fullscreenButton.focus({ preventScroll: true });
+    if (window.chrome?.webview || !document.fullscreenEnabled || document.fullscreenElement) return;
+    try {
+      await document.documentElement.requestFullscreen();
+      if (expandedMap.open) ownsFullscreen = true;
+      else if (document.fullscreenElement) await document.exitFullscreen();
+    } catch {
+      // The dialog already fills the viewport when the browser declines fullscreen.
+    }
+  });
+  expandedMap.addEventListener('close', () => {
+    if (!expandedMap.open) closeExpanded();
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (ownsFullscreen && !document.fullscreenElement) closeExpanded();
+  });
 
   return {
     pins(entries, found) {
@@ -105,5 +149,6 @@ window.createLeonidaMap = function createLeonidaMap(container, onSelect, onOverl
       popup.setContent(content).openOn(view);
     },
     reset,
+    closeExpanded,
   };
 };

@@ -24,16 +24,27 @@ const safeLabels = {
   keyless: 'Sem teclado ou senha',
   unknown: 'Senha a confirmar',
 };
+const vehicleTypeLabels = {
+  cars: 'Carros, vans e picapes',
+  helicopters: 'Helicópteros',
+  planes: 'Aviões',
+  motorcycles: 'Motos e quadriciclos',
+  bicycles: 'Bicicletas',
+  boats: 'Barcos e jet skis',
+  heavy: 'Caminhões, ônibus e motorhomes',
+  other: 'Outros veículos',
+};
 const mapPoints = window.leonidaMapPoints;
 
 const entries = window.leonidaPlaces.map(([id, category, name, area, type, kind, screenshot, details = {}]) => {
   const guide = category === 'weapons' ? createWeaponGuide(name, details) : window.leonidaEggGuides[id];
+  const vehicleTypeLabel = details.vehicleTypes?.map((type) => vehicleTypeLabels[type]).join(' / ');
   return {
-    id, category, name, area, type, kind, guide, screenshot, ...details,
+    id, category, name, area, type, kind, guide, screenshot, vehicleTypeLabel, ...details,
     point: mapPoints[details.mapId ?? id],
     searchText: normalize([name, area, type, categories[category].label,
       category === 'eggs' ? guide.title + ' segredo' : details.weaponTip, details.weaponAlias,
-      details.originalName, details.safe?.code, safeLabels[details.safe?.status]].filter(Boolean).join(' ')),
+      details.originalName, vehicleTypeLabel, details.safe?.code, safeLabels[details.safe?.status]].filter(Boolean).join(' ')),
   };
 });
 const entriesById = new Map(entries.map((entry) => [entry.id, entry]));
@@ -44,6 +55,8 @@ const list = byId('list');
 const results = byId('resultados');
 const map = window.createLeonidaMap(byId('map-frame'), selectMapPin, showMapChoices);
 const safeStatus = byId('safe-status');
+const vehicleType = byId('vehicle-type');
+vehicleType.append(...Object.entries(vehicleTypeLabels).map(([type, label]) => new Option(label, type)));
 const guideDialog = byId('egg-guide');
 const found = loadProgress();
 const routeStore = loadRouteStore();
@@ -132,7 +145,7 @@ function createResult(entry) {
   }
   const copy = element('span', 'result-copy');
   const safeInfo = entry.safe?.code ? safeLabels[entry.safe.status] + ' ' + entry.safe.code : safeLabels[entry.safe?.status];
-  copy.append(element('span', 'result-name', title), element('span', 'result-meta', [safeInfo ?? entry.type, entry.area].filter(Boolean).join(' · ')));
+  copy.append(element('span', 'result-name', title), element('span', 'result-meta', [safeInfo ?? entry.vehicleTypeLabel ?? entry.type, entry.area].filter(Boolean).join(' · ')));
   open.append(icon, copy);
   row.append(open);
 
@@ -170,12 +183,16 @@ function createResult(entry) {
 function render() {
   const category = categories[state.category];
   const safes = state.category === 'safes';
+  const vehicles = state.category === 'vehicles';
   byId('explore-title').textContent = category.title ?? 'Buscar no mapa';
   query.placeholder = category.placeholder ?? 'Nome ou região';
   byId('safe-filter').hidden = !safes;
+  byId('vehicle-filter').hidden = !vehicles;
+  const selectedVehicleType = vehicles ? vehicleType.value : '';
   const terms = normalize(query.value).trim().split(/\s+/).filter(Boolean);
   const matches = entries.filter((entry) =>
     (state.category === 'all' || entry.category === state.category || entry.originalCategory === state.category) &&
+    (!selectedVehicleType || entry.vehicleTypes?.includes(selectedVehicleType)) &&
     (!safes || !safeStatus.value || entry.safe?.status === safeStatus.value) &&
     (!foundOnly.checked || found.has(entry.id)) && terms.every((term) => entry.searchText.includes(term)));
   map.pins(activeRoute ? [] : matches, found);
@@ -261,7 +278,7 @@ function showMapChoices(point, group) {
 function createMapDetails(entry) {
   const card = element('section', 'map-detail');
   card.append(
-    element('p', 'map-detail-category', entry.type),
+    element('p', 'map-detail-category', [entry.type, entry.vehicleTypeLabel].filter(Boolean).join(' · ')),
     element('h3', '', entry.guide?.title ?? entry.name),
   );
   if (entry.area) card.append(element('p', 'map-detail-area', entry.area));
@@ -275,7 +292,12 @@ function createMapDetails(entry) {
   if (entry.guide) {
     const openGuide = element('button', 'map-detail-action', entry.category === 'weapons' ? 'Como pegar' : 'Ver guia');
     openGuide.type = 'button';
-    openGuide.addEventListener('click', () => entry.guide.steps ? openRoute(entry) : showGuide(entry));
+    openGuide.addEventListener('click', () => {
+      if (entry.guide.steps) {
+        map.closeExpanded(false);
+        openRoute(entry);
+      } else showGuide(entry);
+    });
     actions.append(openGuide);
   }
   const checked = found.has(entry.id);
@@ -637,6 +659,7 @@ for (const link of document.querySelectorAll('nav [data-nav]')) {
 window.addEventListener('hashchange', syncHash);
 query.addEventListener('input', resetResults);
 safeStatus.addEventListener('change', resetResults);
+vehicleType.addEventListener('change', resetResults);
 foundOnly.addEventListener('change', resetResults);
 byId('progress').addEventListener('click', () => {
   closeRoute();

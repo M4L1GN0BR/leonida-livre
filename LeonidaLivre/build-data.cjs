@@ -8,6 +8,7 @@ const references = require('./easter-eggs-mapa.json');
 const legendaryWeapons = require('./armas-lendarias.json');
 const weaponImages = require('./armas-imagens.json');
 const vehicleImages = require('./veiculos-imagens.json');
+const getVehicleTypes = require('./vehicle-types.cjs');
 const { sources: safeSources, cofres: safeDetails } = require('./cofres.json');
 const gtabaseOrigin = 'https://www.gtabase.com';
 global.window = {};
@@ -104,23 +105,25 @@ for (const location of locations) {
   const title = category === 'eggs' ? name.replace(/^Easter Egg:\s*/i, '') : name;
   const entry = [id, category, title, preciseAreas[id] ?? area ?? references[id]?.area ?? '', label, kind];
   if (guide) addGuideDetails(entry, guide, location);
-  const vehicleImage = category === 'vehicles' ? vehicleImages[id] : undefined;
-  if (vehicleImage?.name === name) {
-    const { file, type: photoType, url } = vehicleImage;
-    if (!/^[a-z0-9-]+\.webp$/.test(file) || !fs.existsSync(path.join(webSource, 'images', 'veiculos', file))) {
-      throw new Error('Imagem do veículo ausente para ' + id);
-    }
-    const modelImage = photoType === 'gtabase';
-    const credit = { location: 'Open GTA 6 Map', wiki: 'GTA6Wiki', gtabase: 'GTABase' }[photoType];
-    entry.push('', {
-      vehiclePhoto: {
+  if (category === 'vehicles') {
+    const details = { vehicleTypes: getVehicleTypes(name) };
+    const vehicleImage = vehicleImages[id];
+    if (vehicleImage?.name === name) {
+      const { file, type: photoType, url } = vehicleImage;
+      if (!/^[a-z0-9-]+\.webp$/.test(file) || !fs.existsSync(path.join(webSource, 'images', 'veiculos', file))) {
+        throw new Error('Imagem do veículo ausente para ' + id);
+      }
+      const modelImage = photoType === 'gtabase';
+      const credit = { location: 'Open GTA 6 Map', wiki: 'GTA6Wiki', gtabase: 'GTABase' }[photoType];
+      details.vehiclePhoto = {
         src: 'images/veiculos/' + file,
         source: url,
         credit,
         alt: (modelImage ? 'Imagem de ' : 'Captura do ponto de ') + name + ' no GTA VI.',
         label: modelImage ? 'Imagem do veículo' : 'Captura do ponto no jogo',
-      },
-    });
+      };
+    }
+    entry.push('', details);
   }
   if (category === 'safes') {
     entry[2] = safeDetails[id]?.name ?? 'Cofre';

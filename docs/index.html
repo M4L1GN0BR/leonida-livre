@@ -11,16 +11,16 @@
   <title>Leonida Livre | Mapa e guia de GTA VI</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261201">
   <link rel="stylesheet" href="web.css">
   <script defer src="vendor/leaflet/leaflet.js"></script>
   <script defer src="mapa-config.js"></script>
   <script defer src="mapa-pontos.js"></script>
-  <script defer src="mapa.js"></script>
-  <script defer src="locais.js"></script>
+  <script defer src="mapa.js?v=20261201"></script>
+  <script defer src="locais.js?v=20261201"></script>
   <script defer src="guias.js"></script>
   <script defer src="guias-adicionais.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=20261201"></script>
   <script defer src="web.js"></script>
 </head>
 <body>
@@ -70,7 +70,11 @@
               <button type="button" data-category="safes" aria-pressed="false">Cofres</button>
               <button type="button" data-category="places" aria-pressed="false">Locais</button>
             </div>
-            <label class="safe-filter" id="safe-filter" hidden>
+            <label class="catalog-filter" id="vehicle-filter" hidden>
+              <span>Tipo de veículo</span>
+              <select id="vehicle-type"><option value="">Todos os tipos</option></select>
+            </label>
+            <label class="catalog-filter" id="safe-filter" hidden>
               <span>Abertura do cofre</span>
               <select id="safe-status">
                 <option value="">Todos os cofres</option>
@@ -126,8 +130,11 @@
 
       <div class="map-panel" id="mapa">
         <div class="map-header">
-          <div><span class="map-indicator" aria-hidden="true"></span><h2>Mapa de Leonida</h2></div>
-          <button type="button" id="reset-map">Visão geral</button>
+          <div class="map-heading"><span class="map-indicator" aria-hidden="true"></span><h2 id="map-title">Mapa de Leonida</h2></div>
+          <div class="map-actions">
+            <button type="button" id="reset-map">Visão geral</button>
+            <button type="button" id="map-fullscreen" aria-expanded="false" aria-controls="expanded-map" aria-haspopup="dialog">Tela cheia</button>
+          </div>
         </div>
         <div class="map-body">
           <div id="map-frame" class="map-canvas" aria-label="Mapa interativo de Leonida"></div>
@@ -146,6 +153,7 @@
       </div>
     </section>
   </main>
+  <dialog id="expanded-map" aria-labelledby="map-title"></dialog>
   <dialog id="egg-guide" aria-labelledby="egg-guide-title">
     <div class="guide-dialog-content">
       <header class="guide-dialog-header">
