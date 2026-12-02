@@ -67,6 +67,7 @@ Get-ChildItem -LiteralPath $vehicleImages -File -Filter '*.webp' | ForEach-Objec
 }
 $mapMedia = (New-Item -ItemType Directory -Path (Join-Path $interface 'images/mapa') -Force).FullName
 Copy-Item -LiteralPath (Join-Path $webSource 'images/mapa/rockstar-leonida.jpg') -Destination $mapMedia
+Copy-Item -LiteralPath (Join-Path $webSource 'images/mapa/detalhe') -Destination $mapMedia -Recurse -Force
 $leaflet = (New-Item -ItemType Directory -Path (Join-Path $interface 'vendor/leaflet') -Force).FullName
 foreach ($file in 'leaflet.js', 'leaflet.css', 'LICENSE') {
     Copy-Item -LiteralPath (Join-Path $webSource "vendor/leaflet/$file") -Destination $leaflet

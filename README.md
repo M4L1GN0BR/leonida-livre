@@ -13,6 +13,8 @@ Para abrir o site localmente, rode `python -m http.server 8000 --directory docs`
 
 `node LeonidaLivre/build-data.cjs` atualiza `docs/locais.js` e `docs/mapa-pontos.js` com os dados em `data` e as fichas em `LeonidaLivre`. O script também aceita o caminho de outro arquivo `locations.json`.
 
+Para regerar os blocos em alta resolução do mapa, instale o Pillow e rode `python LeonidaLivre/build-map-tiles.py caminho/Leonida_Map_Poster_Printable.zip` com o [mapa para impressão da Rockstar](https://www.rockstargames.com/VI/media/artwork-wallpapers).
+
 Para compilar o app, extraia o pacote NuGet `Microsoft.Web.WebView2` em uma pasta local e rode este comando no Windows.
 
 ```powershell

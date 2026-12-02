@@ -1,13 +1,20 @@
 'use strict';
 
 window.createLeonidaMap = function createLeonidaMap(container, onSelect, onOverlap) {
-  const { posterBounds, landBounds } = window.leonidaMapConfig;
+  const { posterBounds, posterClip, detailTiles, landBounds } = window.leonidaMapConfig;
   const world = L.latLngBounds(posterBounds);
   const land = L.latLngBounds(landBounds);
+  const [top, right, bottom, left] = posterClip;
+  const width = world.getEast() - world.getWest();
+  const height = world.getNorth() - world.getSouth();
+  const detailBounds = L.latLngBounds(
+    [world.getSouth() + height * bottom, world.getWest() + width * left],
+    [world.getNorth() - height * top, world.getEast() - width * right],
+  );
   const view = L.map(container, {
     crs: L.CRS.Simple,
     minZoom: -1,
-    maxZoom: 5,
+    maxZoom: detailTiles.maxZoom,
     maxBounds: world.pad(.14),
     maxBoundsViscosity: .8,
     zoomSnap: .25,
@@ -16,7 +23,22 @@ window.createLeonidaMap = function createLeonidaMap(container, onSelect, onOverl
     attributionControl: false,
     fadeAnimation: false,
   });
-  L.imageOverlay('images/mapa/rockstar-leonida.jpg', world, { alt: 'Mapa de Leonida publicado pela Rockstar Games', className: 'map-poster' }).addTo(view);
+  const poster = L.imageOverlay('images/mapa/rockstar-leonida.jpg', world, {
+    alt: 'Mapa de Leonida publicado pela Rockstar Games',
+    className: 'map-poster',
+    pane: 'tilePane',
+  });
+  poster.on('add', () => {
+    poster.getElement().style.clipPath = `inset(${posterClip.map((edge) => `${edge * 100}%`).join(' ')})`;
+  }).addTo(view);
+  L.tileLayer('images/mapa/detalhe/{z}/{x}/{y}.webp', {
+    tileSize: detailTiles.size,
+    minZoom: detailTiles.minZoom - .5, // Leaflet rounds fractional zooms to the nearest tile level.
+    maxZoom: detailTiles.maxZoom,
+    bounds: detailBounds,
+    noWrap: true,
+    keepBuffer: 1,
+  }).addTo(view);
   const pins = L.layerGroup().addTo(view);
   const focusPin = L.circleMarker([0, 0], { color: '#fff3fc', weight: 3, fillColor: '#85245f', fillOpacity: .28, radius: 13, interactive: false });
   let rows = [];
