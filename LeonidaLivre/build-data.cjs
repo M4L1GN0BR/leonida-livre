@@ -21,7 +21,11 @@ const openMap = 'https://fbritoferreira.github.io/gta6/';
 global.window = {};
 require(path.join(webSource, 'guias.js'));
 require(path.join(webSource, 'guias-adicionais.js'));
+require(path.join(webSource, 'guias-descobertas.js'));
 const guides = window.leonidaEggGuides;
+for (const [id, guide] of Object.entries(guides)) {
+  if (!guide.summary?.trim() || !guide.steps?.length) throw new Error(`Ficha incompleta para ${id}.`);
+}
 const locationsById = new Map(locations.map((location) => [location.id, location]));
 const explorationById = new Map(explorationPoints.map((point) => [point.id, point]));
 const priority = new Map([
@@ -203,7 +207,6 @@ for (const [id, detail] of Object.entries(safeDetails)) {
 }
 
 for (const [id, guide] of Object.entries(guides)) {
-  if (!guide.summary?.trim()) throw new Error(`Falta a descrição de ${id}.`);
   if (seen.has(id)) continue;
   const reference = references[id];
   if (!reference && !guide.area) throw new Error(`Falta a área do segredo ${id}.`);

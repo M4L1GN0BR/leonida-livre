@@ -217,35 +217,35 @@ for (const guide of Object.values(window.leonidaEggGuides)) {
 
 const extras = {
   'guia-portal-vice-city': {
-    title: 'Portal para Vice City de 2002', area: 'Key Lento, Downtown e Hamlet', referenceId: 'easter-egg-081',
+    title: 'Portal para Vice City de 2002', area: 'Key Lento, Downtown e Hamlet', pin: 'easter-egg-081', referenceId: 'easter-egg-081',
     summary: 'Uma sequência de energia leva Jason ao Malibu Club de Vice City de 2002 e libera a camisa e a moto do Tommy Vercetti.',
     steps: [
-      'Suba à sala da torre Badger R&D em Key Lento. Ligue a energia e use o botão da TV até aparecer o símbolo do Malibu Club.',
+      { title: 'Ligue a torre em Key Lento', text: 'Suba à sala da torre Badger R&D. Ligue a energia e use o botão da TV até aparecer o símbolo do Malibu Club.', places: [{ label: 'Torre em Key Lento', id: 'easter-egg-081' }] },
       'Jogue toda a sequência como Jason e evite viagem rápida. Comece em Downtown (D), passe por Balsero (D) e volte a Key Lento (ponto).',
       'Em seguida, visite a estação atrás do hospital no norte de Vice Beach (A), a parede externa no norte de Vice City (ponto e alavanca) e a estação de Port Gellhorn (A e alavanca).',
       'Continue por Hamlet (A), Gloriana Key (A) e o oeste de Hamlet (ponto e alavanca).',
       'Finalize no leste de Port Gellhorn (W e alavanca), na estação final de Hamlet (D e alavanca) e perto de Breakwater Quarry (W e alavanca). Use o guia no rodapé para distinguir as estações de Hamlet.',
-      'Depois da mensagem U-235 REACTOR2 19-06, vá ao Reator 2 da usina LPL Turtle Head, a leste de Hamlet, entre 19h e 6h. Atravesse o portal e suba a escada dos fundos do Malibu Club para reencontrar Kent Paul.',
+      { title: 'Atravesse o portal da usina', text: 'Depois da mensagem U-235 REACTOR2 19-06, vá ao Reator 2 da usina LPL Turtle Head, a leste de Hamlet, entre 19h e 6h. Atravesse o portal e suba a escada dos fundos do Malibu Club para reencontrar Kent Paul.', places: [{ label: 'Reator 2', id: 'easter-egg-085' }] },
     ], source: '/pt/portal-vice-city-2002/',
   },
   'guia-abducao-ovni': {
-    title: 'Abdução por OVNI e resgate do alienígena', area: 'Kelly County',
+    title: 'Abdução por OVNI e resgate do alienígena', area: 'Kelly County e norte de Capri', pin: 'random-event-815',
     summary: 'Um encontro noturno com um OVNI vira uma investigação em três partes, com um sonho e um laboratório subterrâneo.',
     steps: [
-      'Dirija à noite em Kelly County e procure um carro de portas abertas apontado para a mata. Há relatos perto de Port Gellhorn e ao norte de Capri.',
+      { title: 'Ache o carro abandonado', text: 'Depois do capítulo 2, procure à noite um carro ligado de portas abertas apontado para a mata. Há registros em dois pontos.', places: [{ label: 'Perto de Port Gellhorn', id: 'random-event-815' }, { label: 'Ao norte de Capri', id: 'random-event-819' }] },
       'Siga as roupas deixadas no chão até as luzes e conclua a cena inicial.',
       'Durma em casa nos dias seguintes com o personagem do encontro. No sonho, siga pelo corredor, evite se aproximar demais dos ovos e memorize a pista do local.',
       'Use o lugar indicado no sonho para achar o laboratório e siga as pistas até libertar o alienígena. A fonte do guia detalha o labirinto e o equipamento do bunker.',
     ], source: { label: 'Roteiro do PC Gamer', url: 'https://www.pcgamer.com/games/grand-theft-auto-6/gta-6-alien-ufo-location/' },
   },
   'guia-pennywise': {
-    title: 'Pennywise no elevador', area: 'Vice Beach',
+    title: 'Pennywise no elevador', area: 'Ocean Beach, Vice Beach', pin: 'random-event-186',
     summary: 'Um elevador com um balão vermelho dispara uma cena de susto inspirada em It.',
     steps: ['Procure o elevador com um balão vermelho na porta em Vice Beach. Há um relato noturno junto a um hotel em Ocean Beach.', 'Entre e espere as luzes piscarem para ver a aparição.'],
     source: '/pt/palhaco-pennywise/',
   },
   'guia-backrooms': {
-    title: 'Backrooms de Tallaloko', area: 'Lago Tallaloko, norte de Millport',
+    title: 'Backrooms de Tallaloko', area: 'Ponto de referência na margem leste do lago Tallaloko', pin: 'easter-egg-098',
     summary: 'Um item num contêiner laranja leva a um labirinto. Sair dele pode dar um bônus permanente de fôlego.',
     steps: [
       'Na obra da margem sudeste do lago, entre no contêiner laranja aberto e interaja com o item da mesa.',
@@ -255,7 +255,7 @@ const extras = {
     ], source: '/pt/backrooms/',
   },
   'guia-tenebrae-lux': {
-    title: 'Tenebrae Lux no JoySystem', area: 'Casa do Jason',
+    title: 'Tenebrae Lux no JoySystem', area: 'Casa do Jason', pin: 'safehouse-001',
     summary: 'O jogo do console de Jason esconde uma série de enigmas. O código do telefone varia entre saves.',
     steps: [
       'Conheça o jogo na missão Feng Shui. Para concluir o desafio, volte mais tarde ao JoySystem da casa de Jason.',
@@ -279,16 +279,16 @@ const extras = {
     title: 'Bunker secreto do presidente', area: 'Downtown, Sharktooth Island e Big Pine', pin: 'waink-landmark-020',
     summary: 'Um veterano de Downtown inicia uma busca por dois bunkers com recompensas e pistas escondidas.',
     steps: [
-      'Fale com Jose Bermudez no memorial Friends of Freedom em Downtown. Depois visite o apartamento dele em Little Cuba e confira a fita e a foto.',
-      'Em Sharktooth Island, entre com 010317, religue a energia e investigue a mesa do presidente. Atenda o telefone para ouvir a pista do cofre.',
+      { title: 'Encontre Jose e visite o quarto', text: 'Fale com Jose Bermudez no memorial Friends of Freedom em Downtown. Depois visite o quarto dele e confira a fita e a foto.', places: [{ label: 'Memorial em Downtown', id: 'waink-landmark-020' }, { label: 'Quarto de Jose', id: 'easter-egg-149' }] },
+      { title: 'Entre no bunker de Sharktooth Island', text: 'Entre com 010317, religue a energia e investigue a mesa do presidente. Atenda o telefone para ouvir a pista do cofre.', places: [{ label: 'Bunker de Sharktooth Island', id: 'easter-egg-151' }] },
       'Abra o cofre com 2975. Use a pista da foto e o código 085355 na próxima parte do trajeto, perto de Big Pine. A fonte mostra a ordem entre os dois bunkers.',
     ], source: '/pt/bunker-secreto/',
   },
   'guia-tunel-looney-tunes': {
-    title: 'Túnel pintado dos Looney Tunes', area: 'Decor District, Vice City',
+    title: 'Túnel pintado dos Looney Tunes', area: 'Ponto de referência na NE 17th St, Decor District', pin: 'bus-stop-017',
     summary: 'Um túnel pintado parece uma entrada de verdade e reproduz a piada do Coiote.',
-    steps: ['Procure o entroncamento de três vias no acesso à rodovia de Decor District.', 'Observe o túnel desenhado na parede. A referência é visual e é possível vê-la do carro.'],
-    source: '/pt/segredos-easter-eggs/',
+    steps: ['Parta da NE 17th St em Decor District. A parede fica a cerca de 160 metros a sudeste da loja Fufu, em direção ao posto, num entroncamento sob a rodovia.', 'Observe o túnel desenhado na parede. Dá para ver a pintura da rua.'],
+    source: { label: 'Local e vídeo do túnel', url: 'https://leonidaarchive.com/en/guide/painted-tunnel/' },
   },
 };
 

@@ -5,7 +5,7 @@ $webSource = Join-Path (Split-Path -Parent $PSScriptRoot) 'docs'
 $interface = (New-Item -ItemType Directory -Path $Destination -Force).FullName
 
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'index.html') -Destination $interface
-foreach ($file in 'style.css', 'app.js', 'locais.js', 'guias.js', 'guias-adicionais.js', 'mapa.js', 'mapa-config.js', 'mapa-pontos.js') {
+foreach ($file in 'style.css', 'app.js', 'locais.js', 'guias.js', 'guias-adicionais.js', 'guias-descobertas.js', 'mapa.js', 'mapa-config.js', 'mapa-pontos.js') {
     Copy-Item -LiteralPath (Join-Path $webSource $file) -Destination $interface
 }
 
