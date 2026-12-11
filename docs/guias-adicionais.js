@@ -13,6 +13,50 @@ function cartazDoNoFlushers(title, ponto) {
 }
 
 Object.assign(window.leonidaEggGuides, {
+  'easter-egg-164': {
+    title: 'Esvaziar o reservatório de Kalaga',
+    summary: 'A sala de controle da barragem Dawson permite baixar o nível da água. Com o lago baixo, dá para alcançar o carro afundado e a pistola Patriarch DRX a pé.',
+    steps: [
+      { title: 'Entre pelo telhado', text: 'Vá à pequena construção de controle junto à barragem. Contorne o prédio, suba pelo equipamento amarelo e entre pela escotilha do telhado.', places: [{ label: 'Sala de controle da barragem', id: 'easter-egg-164' }] },
+      { title: 'Baixe o nível', text: 'Selecione Low no painel e puxe a alavanca. A corrente abaixo da barragem ganha força. Volte depois de alguns dias no jogo. O esvaziamento pode levar cerca de uma semana.' },
+      { title: 'Encontre a Patriarch DRX', text: 'Procure o carro afundado pelo lado sudoeste do reservatório, perto das malas na margem. Se ainda houver água, você pode mergulhar até o carro.', places: [{ label: 'Carro afundado e pistola', id: 'unique-weapon-008' }] },
+    ],
+    source: { url: 'https://www.youtube.com/watch?v=-ZuthVSla-Y', label: 'Ver a barragem no vídeo do UR Gaming' },
+  },
+  'easter-egg-casa-rosa': {
+    title: 'Casa rosa de Vinewood Beach',
+    summary: 'A garagem da mansão rosa tem o Albany Cotton Candy Devanity e uma carta colecionável. A decoração lembra a casa da Barbie.',
+    steps: [
+      { title: 'Procure a mansão rosa', text: 'Vá ao extremo de Vinewood Beach voltado para Flamingo Island. A casa fica no pequeno pátio cor-de-rosa.', places: [{ label: 'Mansão rosa no mapa', id: 'easter-egg-casa-rosa' }] },
+      { title: 'Confira a garagem', text: 'Entre na garagem e escaneie o Devanity com o WAiNK. Pegue a carta que fica atrás do carro.', places: [{ label: 'Ponto do Cotton Candy Devanity', id: 'standout-vehicle-198' }] },
+    ],
+    source: { url: 'https://www.youtube.com/watch?v=WdM2yHq6sj4', label: 'Ver a garagem no vídeo de GriMzvX' },
+  },
+  'easter-egg-113': pontoDeInteresse('Ossos do Leviatã', 'Um esqueleto gigante pode ser visto no fundo do mar.', 'Pegue um barco e navegue até o pino.', 'Equipe o equipamento de mergulho e desça até localizar a ossada.'),
+  'easter-egg-121': pontoDeInteresse('Pizza no telhado de Breaking Bad', 'Uma pizza deixada sobre o telhado faz referência à série.', 'Vá à casa do marcador em Ambrosia.', 'Da rua, procure um ângulo de onde dê para ver a pizza em cima da casa.'),
+  'easter-egg-131': pontoDeInteresse('Carro de Jurassic Park', 'A pintura amarela e verde lembra os carros de passeio do filme.', 'Vá ao pino e procure o utilitário com a pintura verde e amarela.'),
+  'easter-egg-133': pontoDeInteresse('Miado perto do cemitério', 'Um miado forte indica que você está perto do percurso do gato preto de Grayson.', 'Passe pelo pino a pé e escute. Abra o roteiro Gato Preto de Grayson para seguir os encontros na ordem.'),
+  'easter-egg-134': pontoDeInteresse('O gato preto na trilha do cemitério', 'O gato pode surgir neste trecho e guiar Jason para a clareira.', 'Aproxime-se e acompanhe o gato a pé até ele desaparecer. Vá ao altar indicado no roteiro do cemitério.'),
+  'easter-egg-135': pontoDeInteresse('Avistamento do gato preto perto da oficina', 'Um dos relatos registra o gato preto na rua perto da oficina de motos de Grayson.', 'Caminhe pela rua marcada e acompanhe o gato na direção da oficina. Se ele sumir, retome o roteiro principal no próximo avistamento.'),
+  'easter-egg-140': {
+    title: 'Cartaz do Kirk e a caçada ao Skunk Ape',
+    summary: 'O cartaz tem o número de Kirk e abre caminho para a investigação do Skunk Ape.',
+    steps: [
+      { title: 'Ache o cartaz', text: 'Procure o cartaz no ponto indicado. Leia o número no jogo.', places: [{ label: 'Local do cartaz', id: 'easter-egg-140' }] },
+      { title: 'Ligue para Kirk', text: 'Use o telefone do jogo. Depois siga a indicação da missão para encontrar Kirk em Skeeter’s, em Hamlet.' },
+    ],
+  },
+  'random-event-805': {
+    title: 'Bandeira e fogos no Mount Kalaga',
+    summary: 'A bandeira dos Estados Unidos libera uma queima de fogos quando é plantada no cume.',
+    steps: [
+      { title: 'Com a bandeira no inventário', text: 'Leve a bandeira até o pino no topo do Mount Kalaga. À noite os fogos ficam mais fáceis de ver.', places: [{ label: 'Cume no mapa', id: 'random-event-805' }] },
+      { title: 'Plante no cume', text: 'Interaja com o ponto no topo e aguarde a queima de fogos.' },
+    ],
+  },
+});
+
+Object.assign(window.leonidaEggGuides, {
   'easter-egg-104': pontoDeInteresse('Laboratório submerso de Watson Bay', 'Uma instalação debaixo d’água tem um computador e um cofre reforçado.', 'Navegue até o ponto e mergulhe.', 'Ao encontrar a base, procure o computador e o cofre reforçado.'),
   'easter-egg-069': pontoDeInteresse('Festa de aniversário da pizza', 'Um esconderijo montado para uma festa tem pizza e um kit médico.', 'Vá ao pino em Watson Bay e procure a área da festa. O kit está lá dentro.'),
   'easter-egg-079': pontoDeInteresse('Grafite do Leviatã', 'Uma pichação levanta a possibilidade de existir um Leviatã em Leonida.', 'Chegue ao pino de Watson Bay e examine o grafite no local.'),
@@ -58,7 +102,15 @@ Object.assign(window.leonidaEggGuides, {
   'easter-egg-090': cartazDoNoFlushers('QR code no banheiro feminino de Emerald Springs', 'Entre no banheiro feminino indicado no mapa.'),
   'easter-egg-107': pontoDeInteresse('Kyle, o Hulk Vermelho', 'O fazendeiro Kyle passa por uma transformação após um experimento com produtos químicos.', 'Leia a mensagem de Kyle no jogo e vá à fazenda McKittrick, em Frogswater.', 'Procure Kyle e acompanhe os objetivos. As escolhas da missão podem mudar o desfecho.'),
   'waink-curiosity-040': cartazDoNoFlushers('QR code do Thirsty Wolf', 'Em Ambrosia, procure o cartaz no banheiro do Thirsty Wolf.'),
-  'easter-egg-093': pontoDeInteresse('Voz no capim alto', 'Há relatos de uma voz de criança num trecho de vegetação em Belville.', 'Visite o pino entre 23h e 4h no horário do jogo. Pare perto do capim alto e escute.'),
+  'easter-egg-093': {
+    title: 'Voz no capim alto',
+    summary: 'À noite, uma voz de criança chama no canavial ao norte de Belville. A referência remete a In the Tall Grass.',
+    steps: [
+      { title: 'Chegue à noite', text: 'Vá até a borda do canavial ao norte de Belville. Tente entre 23h e 4h no horário do jogo.', places: [{ label: 'Área do canavial', id: 'easter-egg-093' }] },
+      { title: 'Escute no campo', text: 'Saia do carro e caminhe em direção à voz. Use a lanterna para se orientar. A voz muda de direção durante o encontro.' },
+    ],
+    source: { url: 'https://gta6map.city/secrets/in-the-tall-grass-voice-cane-fields-north-of-belville/', label: 'Ver registros do encontro' },
+  },
   'easter-egg-088': pontoDeInteresse('Casa de manequins', 'O local tem manequins no interior e dois cavalos de exposição fora da casa.', 'Em Belville, procure a casa do ponto e use os cavalos como referência para reconhecer a entrada.'),
   'easter-egg-059': cartazDoNoFlushers('Cartaz do banheiro masculino de Waning Sands', 'No ponto de Waning Sands, visite o banheiro masculino.'),
   'waink-curiosity-045': cartazDoNoFlushers('Cartaz Stop! Don’t Flush de Port Gellhorn', 'Procure o cartaz no local marcado em Port Gellhorn.'),

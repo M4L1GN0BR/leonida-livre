@@ -9,7 +9,7 @@ foreach ($file in 'style.css', 'app.js', 'locais.js', 'guias.js', 'guias-adicion
     Copy-Item -LiteralPath (Join-Path $webSource $file) -Destination $interface
 }
 
-foreach ($collection in @(@('armas', '*.jpg'), @('veiculos', '*.webp'))) {
+foreach ($collection in @(@('armas', '*.jpg'), @('veiculos', '*.webp'), @('exploracao', '*.webp'))) {
     $source = Join-Path $webSource ('images/' + $collection[0])
     $target = (New-Item -ItemType Directory -Path (Join-Path $interface ('images/' + $collection[0])) -Force).FullName
     Get-ChildItem -LiteralPath $source -File -Filter $collection[1] | ForEach-Object {

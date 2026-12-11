@@ -33,7 +33,7 @@ window.leonidaEggGuides = {
         title: 'Segundo avistamento',
         text: 'Procure o segundo avistamento perto da loja de bikes. A frente do Pay ’n’ Spray é outro ponto relatado. Se o gato não aparecer, saia de Grayson, durma no jogo e volte.',
         places: [
-          { label: 'Região da loja de bikes', id: 'vehicle-mod-shop-016', kind: 'shop' },
+          { label: 'Avistamento perto da oficina de motos', id: 'easter-egg-135', kind: 'easteregg' },
           { label: 'Pay ’n’ Spray no mapa', id: 'pay-n-spray-018', kind: 'fence' },
         ],
         photo: {
@@ -57,7 +57,10 @@ window.leonidaEggGuides = {
       {
         title: 'Cemitério de animais',
         text: 'Siga o gato pela subida até a mata ao sul de Grayson, perto da SR-73. Escaneie o altar com o WAiNK para registrar Pet Cemetery. Se o jogo oferecer a interação, acenda a última vela para ver a cena do gato.',
-        places: [{ label: 'Cemitério no mapa', title: 'Cemitério de animais', id: 'waink-curiosity-008', kind: 'waink' }],
+        places: [
+          { label: 'Pista do gato na trilha', id: 'easter-egg-134', kind: 'easteregg' },
+          { label: 'Cemitério no mapa', title: 'Cemitério de animais', id: 'waink-curiosity-008', kind: 'waink' },
+        ],
         photo: {
           src: 'https://gtaculture.com/media/wiki/gta-6-pet-cemetery-grayson-ritual-ring-20261124.jpg',
           alt: 'Altar do cemitério de Grayson, com um círculo de velas acesas na clareira.',

@@ -108,6 +108,10 @@ h1 span { color: var(--pink); }
 .coral, .eggs { background: #52294a; color: var(--pink); }
 .gold, .safes, .weapons { background: #4c3139; color: var(--peach); }
 .collectibles, .places { background: #21404a; color: var(--aqua); }
+.scoop { background: #4d3827; color: #ffcf86; }
+.scoop-instructions { margin-top: .65rem; color: var(--muted); font-size: .875rem; }
+.scoop-instructions summary { cursor: pointer; color: #ffcf86; }
+.scoop-instructions p { margin: .45rem 0 0; }
 .result-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .93rem; font-weight: 650; }
 .result-meta { display: block; font-size: .875rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .result-copy { min-width: 0; }
@@ -151,6 +155,8 @@ body:has(#expanded-map[open]) { overflow: hidden; }
 .map-pin-robberies { background: #ffa5a3; }
 .map-pin-events { background: #f8d988; }
 .map-pin-collectibles, .map-pin-places { background: var(--aqua); }
+.map-pin-scoop { background: #ffbf68; }
+.map-loot { display: block; margin: .3rem 0; }
 .map-canvas .leaflet-popup-content-wrapper, .map-canvas .leaflet-popup-tip { background: var(--surface); color: var(--text); }
 .map-canvas .leaflet-popup-content-wrapper { border: 1px solid var(--line-strong); border-radius: .8rem; }
 .map-canvas .leaflet-popup-content { margin: .85rem 1rem; width: max-content; max-width: min(18rem, calc(100vw - 5rem)); }

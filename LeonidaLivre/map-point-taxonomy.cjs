@@ -1,5 +1,5 @@
 const groups = {
-  vehicle: 'vehicles', safe: 'safes', weapon: 'pickups',
+  vehicle: 'vehicles', safe: 'safes', weapon: 'pickups', scoop: 'scoop', easteregg: 'eggs',
   card: 'collectibles', package: 'collectibles', flamingo: 'collectibles',
   meteorite: 'collectibles', treasure: 'collectibles', bottle: 'collectibles',
   bookswap: 'collectibles', magazine: 'collectibles', mural: 'collectibles',
@@ -17,7 +17,7 @@ const otherGroups = {
   'car meet': 'activities',
   helipad: 'places',
   'yellow loot box': 'collectibles',
-  'scoop container': 'collectibles',
+  'scoop container': 'scoop',
   'luxury watch': 'collectibles',
   'kitty litter lab': 'robberies',
   'wyman car': 'collectibles',
@@ -80,8 +80,9 @@ function categoryFor(location) {
   return groups[location.kind];
 }
 
-function labelFor({ kind, type }) {
+function labelFor({ kind, type, crate, name }) {
   const key = type?.toLowerCase().trim();
+  if (key === 'scoop container' && (crate ?? /^SCOOP (?:Crates?|Box)\b/i.test(name))) return 'Caixa SCOOP';
   if (kind === 'card' && key?.endsWith(' card') && key !== 'collectible card') {
     return `Cartas · ${type.slice(0, -5)}`;
   }

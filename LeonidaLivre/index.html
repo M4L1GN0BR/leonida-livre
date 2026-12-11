@@ -56,6 +56,7 @@
               <button type="button" data-category="all" aria-pressed="true">Todos</button>
               <button type="button" data-category="vehicles" aria-pressed="false">Carros e veículos</button>
               <button type="button" data-category="eggs" aria-pressed="false">Easter eggs</button>
+              <button type="button" data-category="scoop" aria-pressed="false">SCOOP</button>
               <button type="button" data-category="weapons" aria-pressed="false">Armas lendárias</button>
               <button type="button" data-category="pickups" aria-pressed="false">Armas no mapa</button>
               <button type="button" data-category="collectibles" aria-pressed="false">Colecionáveis</button>
@@ -85,6 +86,19 @@
                 <option value="unknown">Senha a confirmar</option>
               </select>
             </label>
+            <label class="catalog-filter" id="scoop-filter" hidden>
+              <span>Conteúdo do SCOOP</span>
+              <select id="scoop-status">
+                <option value="">Todos os pontos</option>
+                <option value="documented">Com itens relatados</option>
+                <option value="variable">Conteúdo variável</option>
+                <option value="unknown">Conteúdo a confirmar</option>
+              </select>
+            </label>
+            <details class="scoop-instructions" id="scoop-instructions" hidden>
+              <summary>Como abrir um SCOOP</summary>
+              <p>Libere a Cut-Off Tool na missão <strong>Meet the Heders</strong> do capítulo 3. Nas portas, use Triângulo no PlayStation ou Y no Xbox para equipar a ferramenta. Dose a pressão em R2 ou RT para manter o indicador na faixa rosa até cortar o cadeado. Nas caixas de madeira, use um pé de cabra.</p>
+            </details>
           </div>
           <div class="list-heading">
             <p id="result-count" aria-live="polite"></p>

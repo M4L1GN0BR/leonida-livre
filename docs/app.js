@@ -16,6 +16,7 @@ const categories = {
   weapons: { hash: 'armas-lendarias', icon: '✧', label: 'Arma lendária', title: 'Armas lendárias', placeholder: 'Nome da arma ou região' },
   pickups: { hash: 'armas', icon: '✧', label: 'Arma', title: 'Armas no mapa' },
   collectibles: { hash: 'colecionaveis', icon: '●', label: 'Colecionável', title: 'Colecionáveis' },
+  scoop: { hash: 'scoop', icon: '▣', label: 'SCOOP', title: 'Contêineres e caixas SCOOP', placeholder: 'Item, número ou região' },
   activities: { hash: 'atividades', icon: '★', label: 'Atividade', title: 'Atividades' },
   robberies: { hash: 'assaltos', icon: '◇', label: 'Assalto', title: 'Assaltos' },
   events: { hash: 'eventos', icon: '!', label: 'Evento', title: 'Eventos aleatórios' },
@@ -28,6 +29,11 @@ const safeLabels = {
   variable: 'Senha variável',
   keyless: 'Sem teclado ou senha',
   unknown: 'Senha a confirmar',
+};
+const scoopLabels = {
+  reported: 'Conteúdo relatado',
+  variable: 'Conteúdo variável',
+  unknown: 'Conteúdo a confirmar',
 };
 const vehicleTypeLabels = {
   cars: 'Carros, vans e picapes',
@@ -67,7 +73,9 @@ const entries = window.leonidaPlaces.map(([id, category, name, area, type, kind,
     point: mapPoints[details.mapId ?? id],
     searchText: normalize([name, area, type, categories[category].label,
       category === 'eggs' ? guide.title + ' segredo' : details.weaponTip, details.weaponAlias,
-      details.originalName, vehicleTypeLabel, vehicleClassLabel, details.safe?.code, safeLabels[details.safe?.status]].filter(Boolean).join(' ')),
+      details.originalName, vehicleTypeLabel, vehicleClassLabel, details.safe?.code, safeLabels[details.safe?.status],
+      details.scoop && ['scop', details.scoop.loot, details.scoop.tip, scoopLabels[details.scoop.status]].join(' '),
+      details.vehicle?.availability, details.vehicle?.tip].filter(Boolean).join(' ')),
   };
 });
 const entriesById = new Map(entries.map((entry) => [entry.id, entry]));
@@ -79,6 +87,7 @@ const list = byId('list');
 const results = byId('resultados');
 const map = window.createLeonidaMap(byId('map-frame'), selectMapPin, showMapChoices);
 const safeStatus = byId('safe-status');
+const scoopStatus = byId('scoop-status');
 const vehicleType = byId('vehicle-type');
 const vehicleClass = byId('vehicle-class');
 const pointTypesDialog = byId('point-types');
@@ -243,7 +252,8 @@ function createResult(entry) {
   }
   const copy = element('span', 'result-copy');
   const safeInfo = entry.safe?.code ? safeLabels[entry.safe.status] + ' ' + entry.safe.code : safeLabels[entry.safe?.status];
-  copy.append(element('span', 'result-name', title), element('span', 'result-meta', [safeInfo ?? entry.vehicleClassLabel ?? entry.vehicleTypeLabel ?? entry.type, entry.area].filter(Boolean).join(' · ')));
+  const scoopInfo = entry.scoop && (entry.scoop.loot || scoopLabels[entry.scoop.status]);
+  copy.append(element('span', 'result-name', title), element('span', 'result-meta', [safeInfo ?? scoopInfo ?? entry.vehicleClassLabel ?? entry.vehicleTypeLabel ?? entry.type, entry.area].filter(Boolean).join(' · ')));
   open.append(icon, copy);
   row.append(open);
 
@@ -281,10 +291,13 @@ function createResult(entry) {
 function render() {
   const category = categories[state.category];
   const safes = state.category === 'safes';
+  const scoop = state.category === 'scoop';
   const vehicles = state.category === 'vehicles';
   byId('explore-title').textContent = category.title ?? 'Buscar no mapa';
   query.placeholder = category.placeholder ?? 'Nome ou região';
   byId('safe-filter').hidden = !safes;
+  byId('scoop-filter').hidden = !scoop;
+  byId('scoop-instructions').hidden = !scoop;
   byId('vehicle-filter').hidden = !vehicles;
   byId('vehicle-class-filter').hidden = !vehicles || vehicleClass.options.length === 1;
   pointTypesOpen.hidden = typesBySection.get(state.category).size < 2;
@@ -298,6 +311,7 @@ function render() {
     (!selectedVehicleClass || entry.vehicleClass === selectedVehicleClass) &&
     (!state.pointTypes || state.pointTypes.has(entry.typeKey)) &&
     (!safes || !safeStatus.value || entry.safe?.status === safeStatus.value) &&
+    (!scoop || !scoopStatus.value || (scoopStatus.value === 'documented' ? !!entry.scoop?.loot : entry.scoop?.status === scoopStatus.value)) &&
     (!foundOnly.checked || found.has(entry.id)) && (!pendingOnly.checked || !found.has(entry.id)) &&
     terms.every((term) => entry.searchText.includes(term)));
   map.pins(activeRoute ? [] : matches, found);
@@ -388,15 +402,33 @@ function createMapDetails(entry) {
   );
   if (entry.area) card.append(element('p', 'map-detail-area', entry.area));
   if (entry.safe) appendSafeDetails(card, entry.safe);
+  if (entry.scoop) {
+    card.append(element('p', 'map-safe-status', scoopLabels[entry.scoop.status]));
+    if (entry.scoop.loot) card.append(element('strong', 'map-loot', entry.scoop.loot));
+    if (entry.scoop.tip) card.append(element('p', 'map-safe-tip', entry.scoop.tip));
+    card.append(element('p', 'map-safe-tip', entry.scoop.crate
+      ? 'Se for uma caixa de madeira, arrombe com um pé de cabra.'
+      : 'Use a Cut-Off Tool, liberada em Meet the Heders no capítulo 3.'));
+  }
+  if (entry.vehicle) {
+    card.append(element('p', 'map-safe-status', entry.vehicle.availability), element('p', 'map-safe-tip', entry.vehicle.tip));
+  }
+  const fieldNote = entry.scoop ?? entry.vehicle;
+  if (fieldNote?.relatedId && entriesById.get(fieldNote.relatedId)?.point) {
+    const related = element('a', 'map-detail-source', entry.scoop ? 'Ver ponto do veículo ou peça' : 'Ver o contêiner SCOOP');
+    related.href = `#p=${fieldNote.relatedId}`;
+    card.append(related);
+  }
   if (!entry.guide && !entry.safe) {
-    const source = element('a', 'map-detail-source', 'Ver detalhes na fonte');
-    source.href = `${mapOrigin}?${new URLSearchParams({ id: entry.id })}`;
+    const source = element('a', 'map-detail-source', 'Consultar a fonte');
+    source.href = fieldNote?.source ?? `${mapOrigin}?${new URLSearchParams({ id: entry.id })}`;
     source.target = '_blank';
     source.rel = 'noopener noreferrer';
     card.append(source);
   }
-  if (entry.vehiclePhoto) {
-    const photo = locationPhoto(entry.vehiclePhoto);
+  const detailPhoto = entry.vehiclePhoto ?? entry.explorationPhoto;
+  if (detailPhoto) {
+    const photo = locationPhoto(detailPhoto);
     photo.classList.add('map-vehicle-photo');
     card.append(photo);
   }
@@ -528,6 +560,7 @@ function guideSource(entry) {
 function guidePhoto(entry) {
   if (entry.guide.skipPhoto) return null;
   if (entry.guide.photo) return entry.guide.photo;
+  if (entry.explorationPhoto) return entry.explorationPhoto;
   const alt = `Captura de referência do local. ${entry.guide.title}.`;
   if (entry.screenshot) return {
     src: new URL(entry.screenshot, mapOrigin).href,
@@ -775,6 +808,7 @@ function syncHash() {
     updateVehicleClassOptions();
     vehicleClass.value = '';
     safeStatus.value = '';
+    scoopStatus.value = '';
     state.pointTypes = null;
     changeCategory(entry.category);
     selectMapPin(entry);
@@ -811,6 +845,7 @@ for (const link of document.querySelectorAll('nav [data-nav]')) {
 window.addEventListener('hashchange', syncHash);
 query.addEventListener('input', resetResults);
 safeStatus.addEventListener('change', resetResults);
+scoopStatus.addEventListener('change', resetResults);
 vehicleType.addEventListener('change', () => {
   updateVehicleClassOptions();
   resetResults();
